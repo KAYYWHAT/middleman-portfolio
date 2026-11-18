@@ -383,3 +383,23 @@ img { display: block; width: 100%; height: auto; }
 
 // pages with no text block: give the grid some room under the title
 .work-head + .work-images, .work-head + .work-section { margin-top: 28px; }
+
+// rows: photos keep their own shape (landscape or portrait), every row is the
+// same height and fills the full width, like a contact sheet
+.work-images.crop-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  figure {
+    --r: 1.5; // width / height, set per photo by gallery.js
+    flex: var(--r) 1 calc(var(--r) * 210px);
+  }
+  img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
+  &::after { content: ''; flex: 999 1 0; } // stops the last row stretching
+}
+
+@media (max-width: 820px) {
+  .work-images.crop-rows { gap: 6px; }
+  .work-images.crop-rows figure { flex-basis: calc(var(--r) * 110px); }
+}

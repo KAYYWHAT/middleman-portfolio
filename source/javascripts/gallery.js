@@ -56,3 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }).catch(() => { window.location.href = 'mailto:' + btn.dataset.email; });
   });
 });
+
+// Contact-sheet rows: give each photo its real shape so rows line up
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.crop-rows img').forEach((img) => {
+    const set = () => {
+      if (img.naturalWidth) img.parentElement.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(3));
+    };
+    if (img.complete) set(); else img.addEventListener('load', set);
+  });
+});

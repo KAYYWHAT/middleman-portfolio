@@ -12,10 +12,6 @@ GEM
     autoprefixer-rails (10.4.7.0)
       execjs (~> 2)
     backports (3.23.0)
-    bootstrap (4.0.0)
-      autoprefixer-rails (>= 6.0.3)
-      popper_js (>= 1.12.9, < 2)
-      sass (>= 3.5.2)
     coffee-script (2.4.1)
       coffee-script-source
       execjs
@@ -86,7 +82,6 @@ GEM
     padrino-support (0.15.1)
     parallel (1.22.1)
     parslet (2.0.0)
-    popper_js (1.14.7)
     public_suffix (5.0.0)
     rack (2.2.4)
     rb-fsevent (0.11.2)
@@ -118,10 +113,8 @@ PLATFORMS
   x86_64-darwin-20
 
 DEPENDENCIES
-  bootstrap (~> 4.0.0)
   middleman (~> 4.2)
   middleman-autoprefixer (~> 3.0)
-  popper_js (~> 1.14.3)
   tzinfo-data
   wdm (~> 0.1)
 

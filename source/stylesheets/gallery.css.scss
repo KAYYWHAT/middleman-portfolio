@@ -361,3 +361,6 @@ img { display: block; width: 100%; height: auto; }
   .contact-grid { grid-template-columns: 1fr; gap: 24px; }
   .contact-portrait { max-width: 260px; }
 }
+
+// tall photos shouldn't fill three screens
+.work-hero img { max-height: 85vh; object-fit: cover; }

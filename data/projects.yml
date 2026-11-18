@@ -32,25 +32,48 @@
   tools: [touchdesigner, esp32, arduino, illustrator]
   group: spatial
   tags: [light, sound, projection, data]
-  spec: Live EMF sensing, reactive audiovisual, projection mapped onto fishing line and driftwood
+  spec: Live EMF sensing, reactive sound and visuals, projection on recycled fishing line and reclaimed driftwood
   place: "NOW: System Reset!, RMIT Building 50, Melbourne"
   with: Cooper Spyrou, Fila Oen
   role: Audiovisual system, projection mapping, rigging, exhibition poster
   cover: work/undercurrent/cover.jpg
-  draft: true
   text:
-    - Fish feel the world through electric and magnetic fields we can't sense at all. Undercurrent puts that sense onto people. Live EMF readings from the room push and pull a field of light and sound, so you feel the space reacting to you without touching anything.
-    - An ESP32 picks up the electromagnetic field and streams the numbers to a laptop. TouchDesigner turns them into reactive visuals and sound, all on one machine. The visuals are projection mapped onto strands of fishing line hung from driftwood, so the image only exists where light catches the line.
-    - I built the audiovisual side, mapped and rigged the projection, and designed the exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
+    - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
+    - Undercurrent asks what that might look and feel like to us. Hundreds of recycled fishing lines are threaded through reclaimed driftwood, strung like the web of cables across the ocean floor. A wire antenna woven through the line reads the electric field in the room. When the room is still you hear a steady static hum. Walk up and your body bends the field, and the piece crackles, a synth comes in and the visuals speed up.
+    - The projection doesn't sit flat on anything. It catches on each line and breaks up through the gaps, so the image only exists where the light hits.
+    - I led the audiovisual side, building the sound and visuals in TouchDesigner off the live sensor readings, and did the projection mapping, rigging and exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
   images:
-    - src: work/undercurrent/01.jpg
-      caption: Install view
     - src: work/undercurrent/02.jpg
-      caption: Fishing line and driftwood detail
+      caption: Projection catching on the line
     - src: work/undercurrent/03.jpg
-      caption: TouchDesigner network
+      caption: Opening night
     - src: work/undercurrent/04.jpg
-      caption: ESP32 EMF sensor
+      caption: In the gallery
+    - src: work/undercurrent/05.jpg
+      caption: Lit up in the dark
+  sections:
+    - title: Building it
+      text:
+        - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
+      cols: 3
+      images:
+        - src: work/undercurrent/06.jpg
+          caption: Line threaded through the driftwood
+        - src: work/undercurrent/07.jpg
+          caption: Threading hundreds of lines
+        - src: work/undercurrent/08.jpg
+          caption: Stringing the line
+    - title: The system
+      text:
+        - An ESP32 reads the antenna and sends the numbers to TouchDesigner, which splits them into a steady hum, EMF static and a spike synth, and drives the visuals off the same signal.
+      cols: 3
+      images:
+        - src: work/undercurrent/09.jpg
+          caption: Visual output
+        - src: work/undercurrent/10.jpg
+          caption: TouchDesigner, EMF static and crackle
+        - src: work/undercurrent/11.jpg
+          caption: The sensor on install day
 
 - slug: unconscious-city
   title: The Unconscious City
@@ -58,23 +81,87 @@
   tools: [ableton, fusion]
   group: spatial
   tags: [sound, data]
-  spec: Timber sculpture, surface transducers, e-waste, PVC, EMF / contact / air / hydrophone field recordings
+  spec: Timber, plaster, PVC, steel and e-waste, four surface transducers, field recordings from four microphones
   place: Davisons Place, Melbourne
-  draft: true
+  cover: work/unconscious-city/cover.jpg
   text:
-    - Draft. Add a few lines on the idea and what happened in the alley.
+    - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.
+    - We recorded the lane with four microphones, a field mic, a contact mic, an EMF recorder and a hydrophone, and layered the recordings into one composition that moves between the electromagnetic and the organic.
+    - The object doesn't represent the lane, it carries it. Four surface transducers are bonded to the timber, plaster, steel and pipe, so the whole structure is the speaker. The wood vibrates differently to the steel, and the pipes carry sound through the body of the piece. Found objects from the site are built into the surface, like e-waste from a smashed computer, a steel vent and PVC pipe.
+  cols: 3
+  wide_first: false
+  images:
+    - src: work/unconscious-city/02.jpg
+      caption: Back in the lane
+    - src: work/unconscious-city/03.jpg
+      caption: Inside, transducers and wiring
+    - src: work/unconscious-city/04.jpg
+      caption: Plaster and e-waste surface
+  sections:
+    - title: Listening to the site
+      cols: 2
+      images:
+        - src: work/unconscious-city/05.jpg
+          caption: Davisons Place
+        - src: work/unconscious-city/06.jpg
+          caption: Rubbings and field notes
+    - title: Building it
+      text:
+        - The first finger-joint prototype couldn't take the heavier wood, so we moved to butt joins, a nail gun and PVC glue. Plaster on the outside picked up the textures of the lane.
+      cols: 2
+      images:
+        - src: work/unconscious-city/07.jpg
+          caption: Concept sketches
+        - src: work/unconscious-city/08.jpg
+          caption: Frame and pipes
+        - src: work/unconscious-city/09.jpg
+          caption: Plastered
+        - src: work/unconscious-city/10.jpg
+          caption: Wiring the transducers
+    - title: The composition
+      cols: 1
+      images:
+        - src: work/unconscious-city/11.jpg
+          caption: Layering the recordings
 
 - slug: urban-pulse
   title: Urban Pulse
-  tools: [touchdesigner]
   year: 2026
+  tools: [touchdesigner]
   group: spatial
   tags: [light, sound, projection]
-  spec: GLSL wireframe tunnel, live audio reactivity, 3 projectors, quadraphonic audio
-  place: Campbell Arcade, Melbourne
-  draft: true
+  spec: Live audio-reactive GLSL visuals, three projectors in a V, quadraphonic sound
+  place: SIAL Sound Studio, RMIT. Proposal for Campbell Arcade, Melbourne
+  cover: work/urban-pulse/cover.jpg
   text:
-    - Draft. Add a few lines on the idea and the build.
+    - Can you feel like you're moving through space while staying completely still? Urban Pulse hits peripheral vision, directional sound and rhythm all at once, until the body stops telling the difference between real movement and designed movement.
+    - Campbell Arcade, under Flinders Street Station, was built in the 1950s to move Olympic crowds underground. It was designed around flow, and it still has a pulse. Footsteps over five different floors, trains rumbling underneath, Myki readers firing, and a crowd wave every couple of minutes.
+    - The demo in RMIT's SIAL Sound Studio puts you on the floor between three screens in a V, with four speakers around you. The front screen is a wireframe tunnel rushing toward a glowing vanishing point. A composition built from arcade recordings drives it live in TouchDesigner. Bass sets the tunnel speed, highs light up the lines and the vocal range triggers a shimmer.
+    - The full proposal is a permanent piece inside the arcade, nine screens in the display windows driven only by live microphones. No soundtrack. The arcade makes the sound and the installation makes it visible.
+  images:
+    - src: work/urban-pulse/02.jpg
+      caption: Inside the V
+    - src: work/urban-pulse/03.jpg
+      caption: The participant's position
+    - src: work/urban-pulse/04.jpg
+      caption: Screens and speakers in the studio
+  sections:
+    - title: Visuals
+      cols: 3
+      images:
+        - src: work/urban-pulse/05.jpg
+          caption: Tunnel at rest
+        - src: work/urban-pulse/06.jpg
+          caption: Tunnel peaking
+        - src: work/urban-pulse/07.jpg
+          caption: TouchDesigner network
+    - title: Site
+      cols: 2
+      images:
+        - src: work/urban-pulse/08.jpg
+          caption: SIAL Sound Studio
+        - src: work/urban-pulse/09.jpg
+          caption: Campbell Arcade
 
 - slug: fieldwork-pavilion
   title: Fieldwork Pavilion

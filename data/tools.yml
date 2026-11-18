@@ -4,6 +4,7 @@
 # toolkit: true puts it in the toolkit on the contact page
 
 touchdesigner: { name: TouchDesigner, toolkit: true }
+ableton:       { name: Ableton Live, toolkit: true }
 arduino:       { name: Arduino, icon: arduino.svg, toolkit: true }
 esp32:         { name: ESP32, icon: espressif.svg }
 rhino:         { name: Rhino, icon: rhino.svg, toolkit: true }
@@ -12,12 +13,14 @@ vectorworks:   { name: Vectorworks, icon: vectorworks.svg, toolkit: true }
 fusion:        { name: Fusion 360, toolkit: true }
 blender:       { name: Blender, icon: blender.svg, toolkit: true }
 bambu:         { name: Bambu Studio, icon: bambu.svg, toolkit: true }
-unity:         { name: Unity, icon: unity.svg, toolkit: true }
+unity:         { name: Unity, icon: unity.svg }
 figma:         { name: Figma, icon: figma.svg, toolkit: true }
 illustrator:   { name: Illustrator, icon: illustrator.svg, toolkit: true }
 photoshop:     { name: Photoshop, icon: photoshop.svg, toolkit: true }
 premiere:      { name: Premiere Pro, icon: premiere.svg, toolkit: true }
-xd:            { name: Adobe XD, icon: xd.svg, toolkit: true }
+xd:            { name: Adobe XD, icon: xd.svg }
+aftereffects:  { name: After Effects, icon: aftereffects.svg, toolkit: true }
+indesign:      { name: InDesign, icon: indesign.svg, toolkit: true }
 rails:         { name: Ruby on Rails, icon: rails.svg, toolkit: true }
 ruby:          { name: Ruby, icon: ruby.svg }
 javascript:    { name: JavaScript, icon: javascript.svg, toolkit: true }

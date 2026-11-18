@@ -13,6 +13,8 @@
 
 - slug: sonder-hangar
   title: Sonder Festival, The Hangar
+  tools: [rhino, grasshopper, fusion, vectorworks, figma]
+  year: 2027
   group: spatial
   tags: [stage, light]
   spec: Side stage design for a metal shed. In progress
@@ -53,6 +55,7 @@
 - slug: unconscious-city
   title: The Unconscious City / Growing Signals
   year: 2026
+  tools: [ableton, fusion]
   group: spatial
   tags: [sound, data]
   spec: Timber sculpture, surface transducers, e-waste, PVC, EMF / contact / air / hydrophone field recordings
@@ -64,6 +67,7 @@
 - slug: urban-pulse
   title: Urban Pulse
   tools: [touchdesigner]
+  year: 2026
   group: spatial
   tags: [light, sound, projection]
   spec: GLSL wireframe tunnel, live audio reactivity, 3 projectors, quadraphonic audio
@@ -75,6 +79,7 @@
 - slug: fieldwork-pavilion
   title: Fieldwork Pavilion
   year: 2026
+  tools: [rhino, grasshopper, blender]
   group: spatial
   tags: [stage]
   draft: true

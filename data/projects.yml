@@ -13,18 +13,42 @@
 
 - slug: sonder-hangar
   title: Sonder Festival, The Hangar
-  tools: [rhino, grasshopper, fusion, vectorworks, figma]
   year: 2027
+  tools: [rhino, grasshopper, fusion, vectorworks, figma]
   group: spatial
   tags: [stage, light]
-  spec: Side stage design for a metal shed. In progress
+  spec: Side stage for a 15 x 25m metal shed. Chicken wire and recycled textile board propositions. In development
   place: Sonder Festival
   role: Stage and installation design
-  draft: true
+  cover: work/sonder-hangar/cover.jpg
+  hero: work/sonder-hangar/02.jpg
   text:
-    - The side stage at Sonder lives in a metal shed. The idea is an escape from the sun into a dark, gritty industrial space, somewhere people still want to gather but with more mystery and a proper industrial rave feel.
-    - The existing stage layout works, so instead of rebuilding it I'm putting the effort into the room around it. Sculptural pieces fill the space and give the shed its own character. Two directions are in development, slotted UPtex horns and ceiling canopies, and a chicken wire canopy running over the crowd and catching the light.
-    - Draft. Add renders, sketches and build photos as they happen.
+    - Sonder has three stages, each built around a different material. Wood for the main stage, fabric for The Chalet, and metal for The Hangar. The Hangar is a shed, dark, raw and hidden away. The idea is to leave daylight at the door and escape into the industrial void.
+    - The stage itself already works, so instead of rebuilding it the effort goes into the room around it. How might we give the Hangar more depth and expression through materiality?
+    - Two propositions. Chicken wire, hexagonal steel mesh shaped by hand and zip tied to the truss over the dance floor, catching the light and throwing patterned shadows that shimmer as people move. And UPtex, a rigid board made from recycled uniforms, laser cut into slotted horns either side of the stage and oval canopies hung over the crowd. It dampens sound, packs flat and goes back to be recycled after the festival.
+    - Still in development, with more lighting and layout iterations on the way.
+  cols: 2
+  wide_first: false
+  images:
+    - src: work/sonder-hangar/03.jpg
+      caption: UPtex horns and ceiling canopies
+    - src: work/sonder-hangar/04.jpg
+      caption: UPtex, canopies over the floor
+  sections:
+    - title: Form
+      cols: 2
+      images:
+        - src: work/sonder-hangar/05.jpg
+          caption: Sketches
+        - src: work/sonder-hangar/06.jpg
+          caption: Horn and ceiling canopy, slotted fins and ribs
+    - title: Layout
+      cols: 2
+      images:
+        - src: work/sonder-hangar/07.jpg
+          caption: Layout iterations, border, layered and open floor
+        - src: work/sonder-hangar/08.jpg
+          caption: Horns either side of the stage, canopies over the floor
 
 - slug: undercurrent
   title: Undercurrent

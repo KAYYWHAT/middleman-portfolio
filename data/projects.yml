@@ -11,12 +11,26 @@
 # sections: extra titled blocks of images, see zines-print for an example
 # draft:  true shows a grey "image to come" tile until real images go in
 
+- slug: sonder-hangar
+  title: Sonder Festival, The Hangar
+  group: spatial
+  tags: [stage, light]
+  spec: Side stage design for a metal shed. In progress
+  place: Sonder Festival
+  role: Stage and installation design
+  draft: true
+  text:
+    - The side stage at Sonder lives in a metal shed. The idea is an escape from the sun into a dark, gritty industrial space, somewhere people still want to gather but with more mystery and a proper industrial rave feel.
+    - The existing stage layout works, so instead of rebuilding it I'm putting the effort into the room around it. Sculptural pieces fill the space and give the shed its own character. Two directions are in development, slotted UPtex horns and ceiling canopies, and a chicken wire canopy running over the crowd and catching the light.
+    - Draft. Add renders, sketches and build photos as they happen.
+
 - slug: undercurrent
   title: Undercurrent
   year: 2026
+  tools: [touchdesigner, esp32, arduino, illustrator]
   group: spatial
   tags: [light, sound, projection, data]
-  spec: Live EMF sensing (ESP32), TouchDesigner, projection mapped onto fishing line, driftwood
+  spec: Live EMF sensing, reactive audiovisual, projection mapped onto fishing line and driftwood
   place: "NOW: System Reset!, RMIT Building 50, Melbourne"
   with: Cooper Spyrou, Fila Oen
   role: Audiovisual system, projection mapping, rigging, exhibition poster
@@ -49,9 +63,10 @@
 
 - slug: urban-pulse
   title: Urban Pulse
+  tools: [touchdesigner]
   group: spatial
   tags: [light, sound, projection]
-  spec: TouchDesigner, GLSL shader, 3 projectors, quadraphonic audio
+  spec: GLSL wireframe tunnel, live audio reactivity, 3 projectors, quadraphonic audio
   place: Campbell Arcade, Melbourne
   draft: true
   text:
@@ -66,19 +81,12 @@
   text:
     - Draft.
 
-- slug: undersea-cable
-  title: Undersea Cable
-  group: spatial
-  tags: [sound]
-  draft: true
-  text:
-    - Draft. Working title, rename this.
-
 - slug: plans-tonight
   title: Plans Tonight
+  tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator, photoshop, premiere]
   group: web
   tags: [web]
-  spec: Ruby on Rails, JavaScript, HTML/CSS, Bootstrap, Figma, Illustrator, Photoshop, Premiere Pro
+  spec: Web app
   place: Le Wagon Tokyo, final project
   cover: projects/WebCoverPlan.png
   hero: projects/Plans-Tonight-Show-1.png
@@ -99,9 +107,10 @@
 
 - slug: kollab
   title: KOLLAB
+  tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
   group: web
   tags: [web]
-  spec: Ruby on Rails, JavaScript, HTML/CSS, Bootstrap, Figma, Illustrator
+  spec: Web app
   place: Tokyo
   cover: projects/kollabWebCover-min.png
   hero: projects/Kollab-Mock-Home-min.png
@@ -118,9 +127,10 @@
 
 - slug: supl
   title: SUPL
+  tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
   group: web
   tags: [web, branding]
-  spec: UX research, branding, app prototype. Ruby on Rails, Figma, Illustrator
+  spec: UX research, branding and app prototype
   place: Stawell Underground Physics Laboratory, Victoria
   cover: projects/Suplbanner.jpg
   hero: projects/Stawell.jpeg
@@ -192,9 +202,10 @@
 
 - slug: alterphorm
   title: Alterphorm
+  tools: [illustrator, photoshop, premiere]
   group: web
   tags: [branding]
-  spec: Brand, apparel and film. Illustrator, Photoshop, Premiere Pro
+  spec: Brand, apparel and film
   place: Melbourne
   cover: projects/Alterphorm-Logo.png
   video: Ab6wLRUVB2s
@@ -209,9 +220,10 @@
 
 - slug: zines-print
   title: Zines & Print
+  tools: [illustrator, photoshop]
   group: photo
   tags: [branding]
-  spec: Zines, posters and flyers. Illustrator, Photoshop
+  spec: Zines, posters and flyers
   cover: projects/Zineposter2-min.png
   hero: false
   sections:

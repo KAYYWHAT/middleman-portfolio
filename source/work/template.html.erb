@@ -40,7 +40,7 @@
     <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
   </header>
 
-  <% if project.text || project.place || project.with || project.role || project.url %>
+  <% if project.text || project.place || project.with || project.role || project.url || project.tools %>
     <div class="work-body">
       <dl class="work-meta">
         <% [['Site', project.place], ['With', project.with], ['Role', project.role]].each do |k, v| %>
@@ -48,6 +48,9 @@
         <% end %>
         <% if project.url %>
           <dt>Link</dt><dd><a href="<%= project.url %>" target="_blank" rel="noopener"><%= project.url_label || 'Visit' %> &nearr;</a></dd>
+        <% end %>
+        <% if project.tools %>
+          <dt>Tools</dt><dd><%= partial 'partials/tools', locals: { keys: project.tools } %></dd>
         <% end %>
       </dl>
       <div class="work-text">

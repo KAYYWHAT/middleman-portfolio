@@ -1,0 +1,11 @@
+<% ks = (keys || []).map(&:to_s).select { |k| data.tools[k] } %>
+<% if ks.any? %>
+  <ul class="tools">
+    <% ks.each do |k| t = data.tools[k] %>
+      <li title="<%= t.name %>">
+        <% if t.icon %><%= image_tag "tools/#{t.icon}", alt: '', class: 'tool-icon' %><% end %>
+        <span><%= t.name %></span>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

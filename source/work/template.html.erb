@@ -39,7 +39,13 @@
   <header class="work-head">
     <h1 class="work-title"><%= project.title %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
     <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
+    <% if project.question %><p class="work-question"><%= project.question %></p><% end %>
   </header>
+
+  <%# to-do notes only show on your local server (middleman server), never on the live site %>
+  <% if development? && project.todo %>
+    <aside class="todo"><strong>To do</strong><ul><% project.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>
+  <% end %>
 
   <% if project.text || project.place || project.with || project.role || project.url || project.tools || project.awards %>
     <div class="work-body">
@@ -68,8 +74,12 @@
   <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>
 
   <% (project.sections || []).each do |s| %>
+    <% next unless s.images || s.text || (development? && s.todo) %>
     <section class="work-section<%= ' no-title' unless s.title %>">
       <% if s.title %><h2 class="work-section-title"><%= s.title %></h2><% end %>
+      <% if development? && s.todo %>
+        <aside class="todo"><ul><% s.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>
+      <% end %>
       <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
       <%= gallery.(s.images, s.cols, s.wide_first, s.crop) %>
     </section>

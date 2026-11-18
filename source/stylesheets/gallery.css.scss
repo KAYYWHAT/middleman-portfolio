@@ -409,3 +409,25 @@ img { display: block; width: 100%; height: auto; }
 
 // a section with no title sits straight under the one before it
 .work-section.no-title { margin-top: -12px; padding-top: 0; border-top: 0; }
+
+// the big question at the top of a project
+.work-question {
+  margin: 28px 0 0;
+  max-width: 34ch;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+// to-do notes, local server only
+.todo {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px dashed #c9a227;
+  background: #fffbea;
+  font-size: 12px;
+  color: #6b5600;
+  strong { display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+  ul { margin: 0; padding-left: 18px; }
+}

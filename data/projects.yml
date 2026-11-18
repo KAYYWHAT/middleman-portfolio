@@ -13,6 +13,12 @@
 
 - slug: sonder-hangar
   title: Sonder Festival, The Hangar
+  question: How might we give the Hangar more depth and expression through materiality?
+  todo:
+    - "Check with the organisers before this goes live"
+    - "Process: paper horn prototype, material samples (UPtex, chicken wire, dichroic)"
+    - "Next round for 1 Dec: chicken wire with dichroic acrylic or vinyl, riser layout with the left of the entry kept clear"
+    - "After the festival: build photos and the night itself"
   year: 2027
   tools: [rhino, grasshopper, fusion, vectorworks, figma]
   group: spatial
@@ -24,7 +30,7 @@
   hero: work/sonder-hangar/02.jpg
   text:
     - Sonder has three stages, each built around a different material. Wood for the main stage, fabric for The Chalet, and metal for The Hangar. The Hangar is a shed, dark, raw and hidden away. The idea is to leave daylight at the door and escape into the industrial void.
-    - The stage itself already works, so instead of rebuilding it the effort goes into the room around it. How might we give the Hangar more depth and expression through materiality?
+    - The stage itself already works, so instead of rebuilding it the effort goes into the room around it.
     - Two propositions. Chicken wire, hexagonal steel mesh shaped by hand and zip tied to the truss over the dance floor, catching the light and throwing patterned shadows that shimmer as people move. And UPtex, a rigid board made from recycled uniforms, laser cut into slotted horns either side of the stage and oval canopies hung over the crowd. It dampens sound, packs flat and goes back to be recycled after the festival.
     - Still in development, with more lighting and layout iterations on the way.
   cols: 2
@@ -49,9 +55,19 @@
           caption: Layout iterations, border, layered and open floor
         - src: work/sonder-hangar/08.jpg
           caption: Horns either side of the stage, canopies over the floor
+    - title: What changed
+      todo:
+        - "Organiser feedback and how the design moved (lighting, riser heights, bags on the blocks)"
 
 - slug: undercurrent
   title: Undercurrent
+  question: What might weather feel like to an animal that can sense electromagnetism?
+  todo:
+    - "Swap in high-res photos for the screenshots"
+    - "Research: 1-2 images and a line each on Waterlicht and Singularity, plus the subsea cable and marine EMF research"
+    - "Process: early prototypes (steel wire base, fishing line tests, projection tests on line colour and thickness) and what each one taught you"
+    - "What went wrong: fill in the section below"
+    - "Check your role line reads right"
   year: 2026
   tools: [touchdesigner, esp32, arduino, illustrator]
   group: spatial
@@ -78,6 +94,10 @@
     - src: work/undercurrent/05.jpg
       caption: Lit up in the dark
   sections:
+    - title: Research
+      todo:
+        - "Subsea cables carry 95% of the world's data. Which marine animals sense EMF and how (sharks, rays, turtles)"
+        - "Precedents: Waterlicht (Studio Roosegaarde), Singularity (Yang Song). What you took from each"
     - title: Building it
       text:
         - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
@@ -100,9 +120,20 @@
           caption: TouchDesigner, EMF static and crackle
         - src: work/undercurrent/11.jpg
           caption: The sensor on install day
+    - title: What went wrong
+      todo:
+        - "Fishing line shrank, tangled and snapped. Knots slipped, tape didn't hold, so you moved to crimped swages"
+        - "Cement bases weren't stable, the driftwood moved and tangled the lines"
+        - "On install night the sensor maxed out next to a mains junction box. Moving the antenna fixed it"
+        - "What you'd do differently next time"
 
 - slug: ying
   title: 荧 yíng
+  todo:
+    - "Add the big question at the top (question: ...)"
+    - "Add your role in the group"
+    - "Check the opening text, the abstract was an image in the PDF so I wrote it from the slides"
+    - "Fill in Research and What went wrong below"
   year: 2026
   tools: [rhino, grasshopper, blender, transducers]
   group: spatial
@@ -125,6 +156,10 @@
     - src: work/ying/03.jpg
       caption: Concept render, light through the water
   sections:
+    - title: Research
+      todo:
+        - "What you noticed at Merri Creek and why water and light"
+        - "Precedents: Lachlan Turczan, Mirror Speak and Boris Acket, Sunbeam Captured. What each one showed you"
     - title: Merri Creek
       cols: 3
       images:
@@ -153,9 +188,19 @@
           caption: Sound you can see
         - src: work/ying/13.jpg
           caption: Structure, 2.5m base, 2.3m high
+    - title: What went wrong
+      todo:
+        - "What the bowl tests got wrong or surprised you"
+        - "What changed between the first sketches and the final form"
 
 - slug: unconscious-city
   title: The Unconscious City
+  question: What is the city saying when no one is listening?
+  todo:
+    - "Swap in high-res photos for the screenshots"
+    - "Add the group (With) and your role"
+    - "Check the sound software: DRC says Audacity (and Reaper in references), tools say Ableton"
+    - "Fill in Research and What went wrong below"
   year: 2026
   tools: [ableton, fusion, transducers]
   group: spatial
@@ -180,6 +225,11 @@
     - src: work/unconscious-city/04.jpg
       caption: Plaster and e-waste surface
   sections:
+    - title: Research
+      todo:
+        - "Davisons Place history (Queenstown Hotel, 1895) and what the four mics picked up"
+        - "Precedents: Christina Kubisch, Electrical Walks and Ryoji Ikeda, Test Pattern. What they showed you"
+        - "Anarchitecture (Gordon Matta-Clark) and how it shaped using found objects"
     - title: Listening to the site
       cols: 2
       images:
@@ -205,9 +255,19 @@
       images:
         - src: work/unconscious-city/11.jpg
           caption: Layering the recordings
+    - title: What went wrong
+      todo:
+        - "Finger joint prototype failed under the heavier wood, so you moved to butt joins, nail gun and PVC glue"
+        - "Build order wasn't planned, so it was a scramble at the end. Next time map the build before touching materials"
+        - "The pin found on site and how it ended up in the object"
 
 - slug: urban-pulse
   title: Urban Pulse
+  question: Can you feel like you are moving through space while staying completely still?
+  todo:
+    - "Swap in high-res photos and a short video of the demo if you have one"
+    - "Add the group (With) and your role"
+    - "Fill in Research and What went wrong below"
   year: 2026
   tools: [touchdesigner]
   group: spatial
@@ -216,7 +276,7 @@
   place: SIAL Sound Studio, RMIT. Proposal for Campbell Arcade, Melbourne
   cover: work/urban-pulse/cover.jpg
   text:
-    - Can you feel like you're moving through space while staying completely still? Urban Pulse hits peripheral vision, directional sound and rhythm all at once, until the body stops telling the difference between real movement and designed movement.
+    - Urban Pulse hits peripheral vision, directional sound and rhythm all at once, until the body stops telling the difference between real movement and designed movement.
     - Campbell Arcade, under Flinders Street Station, was built in the 1950s to move Olympic crowds underground. It was designed around flow, and it still has a pulse. Footsteps over five different floors, trains rumbling underneath, Myki readers firing, and a crowd wave every couple of minutes.
     - The demo in RMIT's SIAL Sound Studio puts you on the floor between three screens in a V, with four speakers around you. The front screen is a wireframe tunnel rushing toward a glowing vanishing point. A composition built from arcade recordings drives it live in TouchDesigner. Bass sets the tunnel speed, highs light up the lines and the vocal range triggers a shimmer.
     - The full proposal is a permanent piece inside the arcade, nine screens in the display windows driven only by live microphones. No soundtrack. The arcade makes the sound and the installation makes it visible.
@@ -228,6 +288,10 @@
     - src: work/urban-pulse/04.jpg
       caption: Screens and speakers in the studio
   sections:
+    - title: Research
+      todo:
+        - "Campbell Arcade site analysis: the five floor materials, the 2 minute crowd wave, Myki tones and train rumble"
+        - "Precedents for multi-sensory motion and why peripheral vision became the key"
     - title: Visuals
       cols: 3
       images:
@@ -244,6 +308,10 @@
           caption: SIAL Sound Studio
         - src: work/urban-pulse/09.jpg
           caption: Campbell Arcade
+    - title: What went wrong
+      todo:
+        - "What didn't work in the first demo and how you changed the visuals or the speaker setup"
+        - "What you'd push further in the permanent arcade version"
 
 - slug: plans-tonight
   title: Plans Tonight

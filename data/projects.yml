@@ -60,6 +60,8 @@
   place: "NOW: System Reset!, RMIT Building 50, Melbourne"
   with: Cooper Spyrou, Fila Oen
   role: Audiovisual system, projection mapping, rigging, exhibition poster
+  awards:
+    - Dean's Honourable Mention
   cover: work/undercurrent/cover.jpg
   text:
     - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
@@ -160,6 +162,9 @@
   tags: [sound, data]
   spec: Timber, plaster, PVC, steel and e-waste, four surface transducers, field recordings from four microphones
   place: Davisons Place, Melbourne
+  awards:
+    - Experimental Award
+    - Dean's Honourable Mention
   cover: work/unconscious-city/cover.jpg
   text:
     - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.

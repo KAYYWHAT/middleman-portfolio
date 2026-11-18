@@ -1,132 +1,27 @@
-<div>
-  <%= partial 'partials/navbar' %>
-</div>
+<%
+  tags = data.projects.flat_map { |p| p.tags || [] }
+  order = %w[light sound projection stage data web branding photo]
+  counts = tags.tally.sort_by { |t, _| order.index(t) || 99 }
+  href_for = ->(p) { p.link || "/work/#{p.slug}/" }
+%>
+<header class="filters" role="toolbar" aria-label="Filter work">
+  <button class="filter is-on" data-filter="all">All<sup><%= data.projects.size %></sup></button>
+  <% counts.each do |tag, n| %>
+    <button class="filter" data-filter="<%= tag %>"><%= tag.capitalize %><sup><%= n %></sup></button>
+  <% end %>
+</header>
 
-<!-- Banner Section Container -->
-<section class="banner-section">
-  <!-- Left Image -->
-  <div class="banner-left"></div>
-
-  <!-- Right Text Content -->
-  <div class="banner-right">
-    <h1 class="title-main roboto-bold">
-      <strong>Web Developer &amp; Creative</strong>
-    </h1>
-
-    <h2 class="subtitle roboto-regular">
-      Based in Tokyo and Melbourne, I’m an independent creative working across visual design, storytelling, and digital experiences.
-      I collaborate with artists, brands, and cultural spaces to develop thoughtful, expressive work that cuts through — from concept to execution.
-      Rooted in curiosity and shaped by a global perspective, my practice spans multiple mediums while always aiming to connect, resonate, and leave a lasting impression.
-    </h2>
-  </div>
-</section>
-
-<!-- Projects Section -->
-<section class="projects-section" style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
-  <h2 class="subtitle roboto-regular" style="text-align: center; margin-bottom: 1rem; font-weight: 700; font-size: 2rem; color: #222;">
-    Projects
-  </h2>
-
-  <h1 class="subtitle roboto-regular" style="text-align: center; margin-bottom: 3rem; color: #555; font-size: 1rem;">
-    A collection of design and creative work across web, branding, and experimental formats.
-  </h1>
-
-  <div class="subtitle roboto-regular" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;">
-    <% projects = [
-      { path: "/planstonight/", image: 'projects/WebCoverPlan.png', alt: 'PLANS TONIGHT' },
-      { path: "/wpu/", image: 'projects/WPUWebCover.png', alt: 'WPU' },
-      { path: "/kollab/", image: 'projects/kollabWebCover.png', alt: 'KOLLAB' },
-      { path: "/supldarkmatter/", image: 'projects/SuplLogo.png', alt: 'SUPL' },
-      { path: "/alterphorm/", image: 'projects/Alterphorm-Logo.png', alt: 'ALTERPHORM' },
-      { path: "/gallery/", image: 'projects/GalleryLogo.png', alt: 'GALLERY' },
-      { path: "/photography/", image: 'projects/PhotoLogo.png', alt: 'PHOTOGRAPHY' }
-    ] %>
-
-    <% projects.each do |project| %>
-      <div style="max-width: 300px; flex: 1 1 280px; text-align: center; transition: transform 0.2s ease; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer;"
-           onmouseover="this.style.transform='scale(1.03)';" onmouseout="this.style.transform='scale(1)';">
-        <a href="<%= project[:path] %>" style="display: block; color: inherit; text-decoration: none;">
-          <%= image_tag project[:image], alt: project[:alt], style: "width: 100%; height: auto; border-radius: 12px;" %>
-          <h3 style="font-weight: 600; font-size: 1.1rem; color: #222; padding: 10px 0 0;">
-            <%= project[:alt] %>
-          </h3>
-        </a>
+<section class="grid">
+  <% data.projects.each do |p| %>
+    <a class="tile" href="<%= href_for.(p) %>" data-tags="<%= (p.tags || []).join(' ') %>">
+      <div class="tile-img">
+        <% if p.cover && !p.draft %>
+          <%= image_tag p.cover, alt: p.title, loading: 'lazy' %>
+        <% else %>
+          <span class="ph">image to come</span>
+        <% end %>
       </div>
-    <% end %>
-  </div>
+      <p class="tile-cap"><span><%= p.title %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
+    </a>
+  <% end %>
 </section>
-
-<div>
-  <%= partial 'partials/contactme' %>
-</div>
-
-<style>
-  .banner-section {
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 70vh;
-  }
-
-  .banner-left {
-    flex: 1;
-    min-height: 70vh;
-    background: url('/images/projects/kayywhat12211-min 2.png') no-repeat center center;
-    background-size: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .banner-right {
-    flex: 1;
-    padding: 6rem 5vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    max-width: 900px;
-    margin: auto 0;
-    color: #000;
-    text-align: left;
-  }
-
-  .banner-right h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-  }
-
-  .banner-right h2 {
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    line-height: 1.6;
-    font-weight: 400;
-  }
-
-  /* Mobile: stacked layout with black text */
-  @media (max-width: 1024px) {
-    .banner-section {
-      flex-direction: column;
-      min-height: auto;
-    }
-
-    .banner-left {
-      width: 100%;
-      height: 300px;
-      background-size: cover;
-    }
-
-    .banner-right {
-      width: 100%;
-      padding: 4rem 3vw;
-      color: #000;
-      text-align: center;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .banner-right h1 {
-      font-size: clamp(2rem, 6vw, 3rem);
-    }
-
-    .banner-right h2 {
-      font-size: clamp(0.9rem, 3vw, 1.2rem);
-    }
-  }
-</style>

@@ -1,0 +1,52 @@
+<%
+  list = data.projects.reject { |p| p.link }
+  i = list.index { |p| p.slug == project.slug }
+  prev_p = list[i - 1]
+  next_p = list[(i + 1) % list.size]
+  img = ->(src, alt) {
+    if project.draft
+      %(<div class="ph-block"><span class="ph">#{alt}</span></div>)
+    else
+      image_tag(src, alt: alt, loading: 'lazy')
+    end
+  }
+%>
+<article class="work">
+  <figure class="work-hero">
+    <%= img.(project.cover, project.title) %>
+  </figure>
+
+  <header class="work-head">
+    <h1 class="work-title"><%= project.title %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
+    <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
+  </header>
+
+  <div class="work-body">
+    <dl class="work-meta">
+      <% [['Site', project.place], ['With', project.with], ['Role', project.role]].each do |k, v| %>
+        <% if v %><dt><%= k %></dt><dd><%= v %></dd><% end %>
+      <% end %>
+    </dl>
+    <div class="work-text">
+      <% (project.text || []).each do |para| %>
+        <p><%= para %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <% if project.images && project.images.any? %>
+    <section class="work-images">
+      <% project.images.each do |im| %>
+        <figure>
+          <%= img.(im.src, im.caption) %>
+          <% if im.caption %><figcaption><%= im.caption %></figcaption><% end %>
+        </figure>
+      <% end %>
+    </section>
+  <% end %>
+
+  <nav class="work-pager">
+    <a href="/work/<%= prev_p.slug %>/">&larr; <%= prev_p.title %></a>
+    <a href="/work/<%= next_p.slug %>/"><%= next_p.title %> &rarr;</a>
+  </nav>
+</article>

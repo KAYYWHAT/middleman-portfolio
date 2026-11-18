@@ -1,34 +1,122 @@
-- name: PlansTonight
-  description: Plans Tonight was the final project for Le Wagon Tokyo's 9-week intensive coding bootcamp. This app is designed to reduce the headache of choosing a date and time, invite friends to vote for the mood, and alcohol type they prefer. Based on these choices, the app will decide a Bar for you!
-  image: projects/Plans-Tonight-Show-1.png
-  url: https://www.planstonight.lol
-  github: https://github.com/KAYYWHAT/plans_tonight
-  online: true
+# All work on the site lives here.
+# To add a project: copy a block, change the fields, drop images into
+# source/images/work/<slug>/ and it gets its own page at /work/<slug>/.
+#
+# group:  spatial | web | photo   (sets which list it sits in on the left)
+# tags:   light, sound, projection, stage, data, web, branding, photo
+#         (these drive the filter row on the home page)
+# link:   use this instead of a /work/ page when the project already has
+#         its own page (the older web projects)
+# draft:  true shows a grey "image to come" tile until real images go in
 
-- name: Kollab
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://kollabart-5a9192f4e8a9.herokuapp.com/
-  github: https://www.github.com
-  online: true
+- slug: undercurrent
+  title: Undercurrent
+  year: 2026
+  group: spatial
+  tags: [light, sound, projection, data]
+  spec: Live EMF sensing (ESP32), TouchDesigner, projection mapped onto fishing line, driftwood
+  place: "NOW: System Reset!, RMIT Building 50, Melbourne"
+  with: Cooper Spyrou, Fila Oen
+  role: Audiovisual system, projection mapping, rigging, exhibition poster
+  cover: work/undercurrent/cover.jpg
+  draft: true
+  text:
+    - Fish feel the world through electric and magnetic fields we can't sense at all. Undercurrent puts that sense onto people. Live EMF readings from the room push and pull a field of light and sound, so you feel the space reacting to you without touching anything.
+    - An ESP32 picks up the electromagnetic field and streams the numbers to a laptop. TouchDesigner turns them into reactive visuals and sound, all on one machine. The visuals are projection mapped onto strands of fishing line hung from driftwood, so the image only exists where light catches the line.
+    - I built the audiovisual side, mapped and rigged the projection, and designed the exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
+  images:
+    - src: work/undercurrent/01.jpg
+      caption: Install view
+    - src: work/undercurrent/02.jpg
+      caption: Fishing line and driftwood detail
+    - src: work/undercurrent/03.jpg
+      caption: TouchDesigner network
+    - src: work/undercurrent/04.jpg
+      caption: ESP32 EMF sensor
 
-- name: Digital L/P Plates
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: true
+- slug: unconscious-city
+  title: The Unconscious City / Growing Signals
+  year: 2026
+  group: spatial
+  tags: [sound, data]
+  spec: Timber sculpture, surface transducers, e-waste, PVC, EMF / contact / air / hydrophone field recordings
+  place: Davisons Place, Melbourne
+  draft: true
+  text:
+    - Draft. Add a few lines on the idea and what happened in the alley.
 
-- name: Alterphorm
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: true
+- slug: urban-pulse
+  title: Urban Pulse
+  group: spatial
+  tags: [light, sound, projection]
+  spec: TouchDesigner, GLSL shader, 3 projectors, quadraphonic audio
+  place: Campbell Arcade, Melbourne
+  draft: true
+  text:
+    - Draft. Add a few lines on the idea and the build.
 
-- name: THEA Magazine
-  description: Decent description of the app
-  image: projects/placeholder.png
-  url: https://www.google.com
-  github: https://www.github.com
-  online: false
+- slug: fieldwork-pavilion
+  title: Fieldwork Pavilion
+  year: 2026
+  group: spatial
+  tags: [stage]
+  draft: true
+  text:
+    - Draft.
+
+- slug: undersea-cable
+  title: Undersea Cable
+  group: spatial
+  tags: [sound]
+  draft: true
+  text:
+    - Draft. Working title, rename this.
+
+- slug: plans-tonight
+  title: Plans Tonight
+  group: web
+  tags: [web]
+  cover: projects/WebCoverPlan.png
+  link: /planstonight/
+
+- slug: wpu
+  title: WPU
+  group: web
+  tags: [web, branding]
+  cover: projects/WPUWebCover.png
+  link: /wpu/
+
+- slug: kollab
+  title: KOLLAB
+  group: web
+  tags: [web]
+  cover: projects/kollabWebCover-min.png
+  link: /kollab/
+
+- slug: supl
+  title: SUPL
+  group: web
+  tags: [branding]
+  cover: projects/Suplbanner.jpg
+  link: /supldarkmatter/
+
+- slug: alterphorm
+  title: Alterphorm
+  group: web
+  tags: [branding]
+  cover: projects/Alterphorm-Logo.png
+  link: /alterphorm/
+
+- slug: posters
+  title: Zines & Print
+  group: photo
+  tags: [branding]
+  cover: projects/Zineposter2.png
+  link: /gallery/
+
+- slug: photography
+  title: Festival Photography
+  group: photo
+  tags: [photo]
+  cover: projects/C0U6080-R1-18-7.jpg
+  link: /photography/

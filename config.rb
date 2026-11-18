@@ -50,3 +50,12 @@ activate :directory_indexes  # Allows pretty URLs without .html
 
 # Define custom routes here
 page 'partials/contactme.html', layout: 'contactme'
+
+# One page per project from data/projects.yml (skips ones that link elsewhere)
+ignore '/work/template.html'
+data.projects.each do |p|
+  next if p.link
+  proxy "/work/#{p.slug}/index.html", '/work/template.html',
+        locals: { project: p }, layout: 'gallery'
+end
+page '/index.html', layout: 'gallery'

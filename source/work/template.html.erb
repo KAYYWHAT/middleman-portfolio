@@ -1,5 +1,5 @@
 <%
-  list = data.projects
+  list = projects_in_order
   i = list.index { |p| p.slug == project.slug }
   prev_p = list[i - 1]
   next_p = list[(i + 1) % list.size]
@@ -13,9 +13,10 @@
   }
 
   # cols: 1-4 images per row. wide_first: first image spans the full row.
-  gallery = ->(images, cols, wide_first) {
+  # crop: square or landscape crops every image to the same shape for an even grid
+  gallery = ->(images, cols, wide_first, crop = nil) {
     return '' if images.nil? || images.empty?
-    out = %(<section class="work-images cols-#{cols || 2}#{' wide-first' if wide_first}">)
+    out = %(<section class="work-images cols-#{cols || 2}#{' wide-first' if wide_first}#{" crop-#{crop}" if crop}">)
     images.each do |im|
       out << '<figure>' << img.(im.src, im.caption || project.title)
       out << %(<figcaption>#{im.caption}</figcaption>) if im.caption
@@ -61,13 +62,13 @@
     </div>
   <% end %>
 
-  <%= gallery.(project.images, project.cols, project.wide_first != false) %>
+  <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>
 
   <% (project.sections || []).each do |s| %>
     <section class="work-section">
       <h2 class="work-section-title"><%= s.title %></h2>
       <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
-      <%= gallery.(s.images, s.cols, s.wide_first) %>
+      <%= gallery.(s.images, s.cols, s.wide_first, s.crop) %>
     </section>
   <% end %>
 

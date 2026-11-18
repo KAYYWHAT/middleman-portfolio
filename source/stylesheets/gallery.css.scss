@@ -364,3 +364,19 @@ img { display: block; width: 100%; height: auto; }
 
 // tall photos shouldn't fill three screens
 .work-hero img { max-height: 85vh; object-fit: cover; }
+
+.filter-row { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.filters { flex-direction: column; gap: 8px; }
+.filter-row-tags .filter { font-size: 10.5px; }
+.side-head a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+// even grids: more columns, every image cropped to the same shape
+.work-images.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.work-images.cols-6 { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.work-images.crop-square img { aspect-ratio: 1 / 1; object-fit: cover; }
+.work-images.crop-portrait img { aspect-ratio: 4 / 5; object-fit: cover; }
+.work-images.crop-landscape img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+@media (max-width: 820px) {
+  .work-images.cols-5, .work-images.cols-6 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+}

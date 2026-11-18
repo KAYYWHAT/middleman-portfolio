@@ -68,3 +68,28 @@ end
 }.each do |old, slug|
   redirect "#{old}/index.html", to: "/work/#{slug}/"
 end
+
+helpers do
+  # Sections shown down the side and as filters on the home page
+  def project_groups
+    [['spatial', 'Spatial'], ['web', 'Web & Brand'], ['photo', 'Print & Photo']]
+  end
+
+  # "2022–25" counts as 2025, so ranges sort by their latest year
+  def year_key(p)
+    nums = p.year.to_s.scan(/\d+/)
+    return 0 if nums.empty?
+    last = nums.last
+    last = nums.first[0, 2] + last if last.length == 2
+    last.to_i
+  end
+
+  # Newest first inside each section, then sections in the order above.
+  # Projects with the same year keep their order from projects.yml.
+  def projects_in_order
+    order = project_groups.map(&:first)
+    data.projects.each_with_index
+        .sort_by { |p, i| [order.index(p.group) || 99, -year_key(p), i] }
+        .map(&:first)
+  end
+end

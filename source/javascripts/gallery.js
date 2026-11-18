@@ -1,19 +1,30 @@
-// Filter row on the home page
+// Filters on the home page. Sections (Spatial, Web & Brand, Print & Photo)
+// and mediums both work, and the side panel headings link here as /#spatial etc.
 document.addEventListener('DOMContentLoaded', () => {
   const buttons = document.querySelectorAll('.filter');
   const tiles = document.querySelectorAll('.tile');
   if (!buttons.length) return;
 
+  const apply = (f) => {
+    if (![...buttons].some((b) => b.dataset.filter === f)) f = 'all';
+    buttons.forEach((b) => b.classList.toggle('is-on', b.dataset.filter === f));
+    tiles.forEach((t) => {
+      const tags = (t.dataset.tags || '').split(' ');
+      t.classList.toggle('is-hidden', f !== 'all' && !tags.includes(f));
+    });
+  };
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
-      buttons.forEach((b) => b.classList.toggle('is-on', b === btn));
-      tiles.forEach((t) => {
-        const tags = (t.dataset.tags || '').split(' ');
-        t.classList.toggle('is-hidden', f !== 'all' && !tags.includes(f));
-      });
+      history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+      apply(f);
     });
   });
+
+  const fromHash = () => apply(location.hash.slice(1) || 'all');
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 });
 
 // Click a project image to open it big, click again (or Esc) to close

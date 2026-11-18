@@ -1,24 +1,16 @@
-<%
-  groups = [
-    ['spatial', 'Spatial'],
-    ['web',     'Web & Brand'],
-    ['photo',   'Print & Photo']
-  ]
-  href_for = ->(p) { p.link || "/work/#{p.slug}/" }
-%>
 <aside class="side">
   <a href="/" class="side-name">Cadeyrn Rattur</a>
   <p class="side-line">Spatial, sound and light.<br>Melbourne / Tokyo</p>
 
-  <% groups.each do |key, label| %>
-    <% items = data.projects.select { |p| p.group == key } %>
+  <% project_groups.each do |key, label| %>
+    <% items = projects_in_order.select { |p| p.group == key } %>
     <% next if items.empty? %>
     <nav class="side-group" aria-label="<%= label %>">
-      <h2 class="side-head"><%= label %></h2>
+      <h2 class="side-head"><a href="/#<%= key %>"><%= label %></a></h2>
       <ul>
         <% items.each do |p| %>
           <li class="<%= 'is-current' if current == p.slug %>">
-            <a href="<%= href_for.(p) %>"><%= p.title %></a><% if p.year %> <span class="side-year"><%= p.year %></span><% end %>
+            <a href="/work/<%= p.slug %>/"><%= p.title %></a><% if p.year %> <span class="side-year"><%= p.year %></span><% end %>
           </li>
         <% end %>
       </ul>

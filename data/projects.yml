@@ -104,7 +104,7 @@
 - slug: ying
   title: 荧 yíng
   year: 2026
-  tools: [rhino, grasshopper, blender]
+  tools: [rhino, grasshopper, blender, transducers]
   group: spatial
   tags: [light, sound]
   spec: Timber pavilion with a clear acrylic water vessel overhead, six surface transducers, sound made visible as light
@@ -157,7 +157,7 @@
 - slug: unconscious-city
   title: The Unconscious City
   year: 2026
-  tools: [ableton, fusion]
+  tools: [ableton, fusion, transducers]
   group: spatial
   tags: [sound, data]
   spec: Timber, plaster, PVC, steel and e-waste, four surface transducers, field recordings from four microphones

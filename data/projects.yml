@@ -99,15 +99,58 @@
         - src: work/undercurrent/11.jpg
           caption: The sensor on install day
 
-- slug: fieldwork-pavilion
-  title: Fieldwork Pavilion
+- slug: ying
+  title: 荧 yíng
   year: 2026
   tools: [rhino, grasshopper, blender]
   group: spatial
-  tags: [stage]
-  draft: true
+  tags: [light, sound]
+  spec: Timber pavilion with a clear acrylic water vessel overhead, six surface transducers, sound made visible as light
+  place: Merri Creek, Melbourne (proposal)
+  with: River Arumets, Philip Wen, Freya Yang
+  cover: work/ying/cover.jpg
+  hero: work/ying/hero.jpg
   text:
-    - Draft.
+    - 荧 (yíng) means a faint, flickering glow. The pavilion is about getting back into the body around water, the way light dances off a creek and you feel it as much as see it.
+    - A 2.5m timber ring sits on the ground with three angled timber pillars holding a clear acrylic vessel of water above your head. Six surface transducers on the vessel wall play a sound composition into the water. The water ripples, light refracts through it, and moving patterns fall over the people standing underneath.
+    - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
+  cols: 2
+  images:
+    - src: work/ying/01.jpg
+      caption: Concept render, the pavilion at golden hour
+    - src: work/ying/02.jpg
+      caption: Concept render, lit at night
+    - src: work/ying/03.jpg
+      caption: Concept render, light through the water
+  sections:
+    - title: Merri Creek
+      cols: 3
+      images:
+        - src: work/ying/04.jpg
+        - src: work/ying/05.jpg
+        - src: work/ying/06.jpg
+    - title: Ideas
+      cols: 1
+      images:
+        - src: work/ying/07.jpg
+          caption: Mapping water, vessel and human interaction
+    - cols: 2
+      images:
+        - src: work/ying/08.jpg
+          caption: Form and facade studies
+        - src: work/ying/09.jpg
+          caption: Vessel and platform sketches
+    - title: Testing
+      cols: 4
+      images:
+        - src: work/ying/10.jpg
+          caption: Prototyping water and light
+        - src: work/ying/11.jpg
+          caption: Transducer under an acrylic bowl
+        - src: work/ying/12.jpg
+          caption: Sound you can see
+        - src: work/ying/13.jpg
+          caption: Structure, 2.5m base, 2.3m high
 
 - slug: unconscious-city
   title: The Unconscious City

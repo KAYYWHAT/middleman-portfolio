@@ -406,3 +406,6 @@ img { display: block; width: 100%; height: auto; }
 
 // tall: every photo cropped to the same 2:3 portrait shape
 .work-images.crop-tall img { aspect-ratio: 2 / 3; object-fit: cover; }
+
+// a section with no title sits straight under the one before it
+.work-section.no-title { margin-top: -12px; padding-top: 0; border-top: 0; }

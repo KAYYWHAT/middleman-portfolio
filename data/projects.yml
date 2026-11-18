@@ -356,6 +356,8 @@
       images:
         - src: projects/2Bookmockup-min.png
         - src: projects/BookMockup-min.png
+    - cols: 4
+      images:
         - src: projects/Cover1-min.png
         - src: projects/Cover2-min.png
         - src: projects/Cover3-min.png

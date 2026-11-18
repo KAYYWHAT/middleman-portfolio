@@ -65,8 +65,8 @@
   <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>
 
   <% (project.sections || []).each do |s| %>
-    <section class="work-section">
-      <h2 class="work-section-title"><%= s.title %></h2>
+    <section class="work-section<%= ' no-title' unless s.title %>">
+      <% if s.title %><h2 class="work-section-title"><%= s.title %></h2><% end %>
       <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
       <%= gallery.(s.images, s.cols, s.wide_first, s.crop) %>
     </section>

@@ -3,3 +3,7 @@
 .DS_Store
 .sass-cache
 build/
+
+# Images no longer used by the site (kept locally, not in git)
+archive/
+Claude outputs/

@@ -89,6 +89,7 @@
 - slug: plans-tonight
   title: Plans Tonight
   tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator, photoshop, premiere]
+  year: 2024
   group: web
   tags: [web]
   spec: Web app
@@ -113,6 +114,7 @@
 - slug: kollab
   title: KOLLAB
   tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
+  year: 2024
   group: web
   tags: [web]
   spec: Web app
@@ -133,6 +135,7 @@
 - slug: supl
   title: SUPL
   tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
+  year: 2022
   group: web
   tags: [web, branding]
   spec: UX research, branding and app prototype
@@ -171,6 +174,7 @@
 
 - slug: wpu
   title: WPÜ Shinjuku
+  year: 2025
   group: web
   tags: [branding]
   spec: Pitch deck and posters, Room Next Door
@@ -208,6 +212,7 @@
 - slug: alterphorm
   title: Alterphorm
   tools: [illustrator, photoshop, premiere]
+  year: 2022
   group: web
   tags: [branding]
   spec: Brand, apparel and film
@@ -226,6 +231,7 @@
 - slug: zines-print
   title: Zines & Print
   tools: [illustrator, photoshop]
+  year: "2022–25"
   group: photo
   tags: [branding]
   spec: Zines, posters and flyers
@@ -262,6 +268,7 @@
 
 - slug: photography
   title: Festival Photography
+  year: "2023–25"
   group: photo
   tags: [photo]
   cover: projects/C0U6080-R1-18-7.jpg

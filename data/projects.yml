@@ -5,8 +5,10 @@
 # group:  spatial | web | photo   (sets which list it sits in on the left)
 # tags:   light, sound, projection, stage, data, web, branding, photo
 #         (these drive the filter row on the home page)
-# link:   use this instead of a /work/ page when the project already has
-#         its own page (the older web projects)
+# url:    outside link (live app, site) shown under Link
+# video:  YouTube id, replaces the top image
+# cols:   images per row (1-4), wide_first: false stops the first image going full width
+# sections: extra titled blocks of images, see zines-print for an example
 # draft:  true shows a grey "image to come" tile until real images go in
 
 - slug: undercurrent
@@ -76,47 +78,225 @@
   title: Plans Tonight
   group: web
   tags: [web]
+  spec: Ruby on Rails, JavaScript, HTML/CSS, Bootstrap, Figma, Illustrator, Photoshop, Premiere Pro
+  place: Le Wagon Tokyo, final project
   cover: projects/WebCoverPlan.png
-  link: /planstonight/
-
-- slug: wpu
-  title: WPU
-  group: web
-  tags: [web, branding]
-  cover: projects/WPUWebCover.png
-  link: /wpu/
+  hero: projects/Plans-Tonight-Show-1.png
+  url: https://www.planstonight.lol
+  url_label: planstonight.lol
+  text:
+    - Plans Tonight takes the headache out of a night out with friends. Make a plan, invite the group, everyone votes on the vibe and what they're drinking, and the app picks a bar that suits the majority. No more endless back and forth in the group chat.
+    - Built as the final project for Le Wagon Tokyo's 9 week coding bootcamp. Plans live in one place, so everyone can see the details and keep track of what's coming up.
+  cols: 3
+  images:
+    - src: projects/Plans-Tonight-Show.png
+    - src: projects/Plans-Tonight-Home.png
+    - src: projects/Plans-Tonight-MakePlans2.png
+    - src: projects/Plans-Tonight-YourPlansTonight-fix.png
+    - src: projects/Plans-Tonight-InviteFriends.png
+    - src: projects/Plans-Tonight-UpcomingPlans.png
+    - src: projects/Plans-Tonight-FinalResults.png
 
 - slug: kollab
   title: KOLLAB
   group: web
   tags: [web]
+  spec: Ruby on Rails, JavaScript, HTML/CSS, Bootstrap, Figma, Illustrator
+  place: Tokyo
   cover: projects/kollabWebCover-min.png
-  link: /kollab/
+  hero: projects/Kollab-Mock-Home-min.png
+  url: https://kollabart-5a9192f4e8a9.herokuapp.com/
+  url_label: Live app
+  text:
+    - An Airbnb for gallery spaces, built for artists and gallery owners in Tokyo. Galleries list their spaces and manage bookings, artists browse what's available and book a space for their next show, and the two can message each other in real time.
+  wide_first: false
+  images:
+    - src: projects/Kollab-Gallery-Select-min.png
+    - src: projects/Kollab-GalleryShow-min.png
+    - src: projects/Kollab-Dashboard-min.png
+    - src: projects/Kollab-Application-min.png
 
 - slug: supl
   title: SUPL
   group: web
-  tags: [branding]
+  tags: [web, branding]
+  spec: UX research, branding, app prototype. Ruby on Rails, Figma, Illustrator
+  place: Stawell Underground Physics Laboratory, Victoria
   cover: projects/Suplbanner.jpg
-  link: /supldarkmatter/
+  hero: projects/Stawell.jpeg
+  text:
+    - SUPL is an underground lab 1km below Stawell, Victoria, joining the global search for dark matter. Being that deep cuts out cosmic interference, which makes it one of the most advanced labs in the southern hemisphere.
+    - This project took it from research through to a brand and app concept, starting with the problem, user research and personas, then working through prototypes to the final screens.
+  sections:
+    - title: Research
+      cols: 2
+      images:
+        - src: projects/ProblemDef.png
+        - src: projects/InitialResearch.png
+        - src: projects/UserResearch.png
+        - src: projects/Persona.png
+        - src: projects/HMW.png
+        - src: projects/Solution.png
+    - title: Prototyping
+      cols: 2
+      images:
+        - src: projects/Prototyping.png
+        - src: projects/Helmet.png
+        - src: projects/Framework.png
+        - src: projects/ApplicationProto.png
+    - title: Final screens
+      cols: 2
+      wide_first: true
+      images:
+        - src: projects/Explore.png
+        - src: projects/ScreenShotSUPL.png
+        - src: projects/ScreenShotMap.png
+        - src: projects/ScreenShotHelmet.png
+        - src: projects/ScreenShotNFT.png
+
+- slug: wpu
+  title: WPÜ Shinjuku
+  group: web
+  tags: [branding]
+  spec: Pitch deck and posters, Room Next Door
+  place: Shinjuku, Tokyo
+  cover: projects/WPUWebCover.png
+  hero: false
+  text:
+    - Draft. Add a couple of lines on what WPÜ and Room Next Door are and what you made for them.
+  cols: 2
+  wide_first: false
+  images:
+    - src: projects/Wpu_Pitch1.png
+    - src: projects/Wpu_Pitch2.png
+    - src: projects/Wpu_Pitch3.png
+    - src: projects/Wpu_Pitch4.png
+    - src: projects/Wpu_pitch5.png
+    - src: projects/Wpu_Pitch6.png
+    - src: projects/Wpu_Pitch7.png
+    - src: projects/Wpu_Pitch8.png
+    - src: projects/Wpu_Pitch9.png
+    - src: projects/Wpu_Pitch_1.png
+    - src: projects/Wpu_Pitch11.png
+    - src: projects/Wpu_Pitch12.png
+    - src: projects/Wpu_Pitch13.png
+    - src: projects/Wpu_Pitch14.png
+  sections:
+    - title: Room Next Door posters
+      cols: 2
+      images:
+        - src: projects/Poster_1-min.png
+        - src: projects/Poster_2-min.png
+        - src: projects/Poster_3-min.png
+        - src: projects/Poster_4-min.png
 
 - slug: alterphorm
   title: Alterphorm
   group: web
   tags: [branding]
+  spec: Brand, apparel and film. Illustrator, Photoshop, Premiere Pro
+  place: Melbourne
   cover: projects/Alterphorm-Logo.png
-  link: /alterphorm/
+  video: Ab6wLRUVB2s
+  text:
+    - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.
+    - The people who've spent hours living like this share an understanding of each other. Those creative habits are how we build our own character and end up at our ALTERPHORM of thinking, for better or worse.
+  cols: 2
+  images:
+    - src: projects/AP_LogoLabel.png
+    - src: projects/TShirtMockup.png
+    - src: projects/TShirtMockup2.png
 
-- slug: posters
+- slug: zines-print
   title: Zines & Print
   group: photo
   tags: [branding]
-  cover: projects/Zineposter2.png
-  link: /gallery/
+  spec: Zines, posters and flyers. Illustrator, Photoshop
+  cover: projects/Zineposter2-min.png
+  hero: false
+  sections:
+    - title: Tokyo Circus 2022, mock zine
+      cols: 2
+      images:
+        - src: projects/2Bookmockup-min.png
+        - src: projects/BookMockup-min.png
+        - src: projects/Cover1-min.png
+        - src: projects/Cover2-min.png
+        - src: projects/Cover3-min.png
+        - src: projects/Cover4-min.png
+    - title: Thea Zine
+      cols: 2
+      images:
+        - src: projects/Mock01-min.png
+        - src: projects/Mock02-min.png
+    - title: Posters and flyers
+      cols: 3
+      images:
+        - src: projects/Zineposter2-min.png
+          caption: Zine Party
+        - src: projects/Daaronsmock-min.png
+          caption: DAARONS x RILES
+        - src: projects/Foliamockup-min.png
+          caption: FOLIA x LOVED
+        - src: projects/Mockup1234-min.png
+          caption: Halloween at HVEN
+        - src: projects/Goon_product-min.png
+          caption: Goontex invite card
 
 - slug: photography
   title: Festival Photography
   group: photo
   tags: [photo]
   cover: projects/C0U6080-R1-18-7.jpg
-  link: /photography/
+  hero: false
+  cols: 3
+  wide_first: false
+  images:
+    - src: "projects/@_@-68.jpeg"
+    - src: "projects/@_@-69.jpeg"
+    - src: "projects/@_@-64.jpeg"
+    - src: "projects/@_@-66.jpeg"
+    - src: "projects/C0U6080-R1-11-14.JPG"
+    - src: "projects/C0U6081-R1-14-23.JPG"
+    - src: "projects/C0U6081-R1-11-26.JPG"
+    - src: "projects/C0U6081-R1-03-34.JPG"
+    - src: "projects/@_@-34.jpeg"
+    - src: "projects/@_@-28.jpeg"
+    - src: "projects/@_@-43.jpeg"
+    - src: "projects/@_@-29.jpeg"
+    - src: "projects/C0U6080-R1-15-10.jpg"
+    - src: "projects/C0U6080-R1-17-8.jpg"
+    - src: "projects/C0U6080-R1-18-7.jpg"
+    - src: "projects/C0U6079-R1-02-3.JPG"
+    - src: "projects/IMG_1837.JPG"
+    - src: "projects/IMG_1839.JPG"
+    - src: "projects/IMG_1841.JPG"
+    - src: "projects/IMG_1870.JPG"
+    - src: "projects/IMG_2547.jpeg"
+    - src: "projects/IMG_2487.JPG"
+    - src: "projects/IMG_2497.JPG"
+    - src: "projects/IMG_2530.JPG"
+    - src: "projects/IMG_4704.jpg"
+    - src: "projects/IMG_4705.jpg"
+    - src: "projects/C0U6078-R1-03-22.jpg"
+    - src: "projects/C0U6078-R1-00-25.jpg"
+    - src: "projects/000018.jpg"
+    - src: "projects/IMG_0495.jpg"
+    - src: "projects/IMG_0471.jpg"
+    - src: "projects/IMG_0487.jpg"
+    - src: "projects/IMG_4098.jpg"
+    - src: "projects/IMG_4093.jpg"
+    - src: "projects/IMG_4092.jpg"
+    - src: "projects/IMG_4088.jpg"
+    - src: "projects/IMG_9020.jpg"
+    - src: "projects/IMG_9021.jpg"
+    - src: "projects/IMG_9023.jpg"
+    - src: "projects/IMG_9026.jpg"
+    - src: "projects/IMG_0705.jpeg"
+    - src: "projects/IMG_0745.jpg"
+    - src: "projects/IMG_0867.jpg"
+    - src: "projects/IMG_0879.jpeg"
+    - src: "projects/IMG_3064.jpg"
+    - src: "projects/@_@-10.jpeg"
+    - src: "projects/IMG_3084.jpg"
+    - src: "projects/IMG_3777.jpeg"

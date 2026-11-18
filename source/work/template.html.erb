@@ -1,47 +1,70 @@
 <%
-  list = data.projects.reject { |p| p.link }
+  list = data.projects
   i = list.index { |p| p.slug == project.slug }
   prev_p = list[i - 1]
   next_p = list[(i + 1) % list.size]
+
   img = ->(src, alt) {
-    if project.draft
+    if project.draft || src.nil?
       %(<div class="ph-block"><span class="ph">#{alt}</span></div>)
     else
-      image_tag(src, alt: alt, loading: 'lazy')
+      image_tag(src, alt: alt.to_s, loading: 'lazy')
     end
+  }
+
+  # cols: 1-4 images per row. wide_first: first image spans the full row.
+  gallery = ->(images, cols, wide_first) {
+    return '' if images.nil? || images.empty?
+    out = %(<section class="work-images cols-#{cols || 2}#{' wide-first' if wide_first}">)
+    images.each do |im|
+      out << '<figure>' << img.(im.src, im.caption || project.title)
+      out << %(<figcaption>#{im.caption}</figcaption>) if im.caption
+      out << '</figure>'
+    end
+    out << '</section>'
   }
 %>
 <article class="work">
-  <figure class="work-hero">
-    <%= img.(project.cover, project.title) %>
-  </figure>
+  <% if project.video %>
+    <figure class="work-hero work-video">
+      <iframe src="https://www.youtube-nocookie.com/embed/<%= project.video %>" title="<%= project.title %>" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </figure>
+  <% elsif project.hero != false %>
+    <figure class="work-hero">
+      <%= img.(project.hero || project.cover, project.title) %>
+    </figure>
+  <% end %>
 
   <header class="work-head">
     <h1 class="work-title"><%= project.title %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
     <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
   </header>
 
-  <div class="work-body">
-    <dl class="work-meta">
-      <% [['Site', project.place], ['With', project.with], ['Role', project.role]].each do |k, v| %>
-        <% if v %><dt><%= k %></dt><dd><%= v %></dd><% end %>
-      <% end %>
-    </dl>
-    <div class="work-text">
-      <% (project.text || []).each do |para| %>
-        <p><%= para %></p>
-      <% end %>
+  <% if project.text || project.place || project.with || project.role || project.url %>
+    <div class="work-body">
+      <dl class="work-meta">
+        <% [['Site', project.place], ['With', project.with], ['Role', project.role]].each do |k, v| %>
+          <% if v %><dt><%= k %></dt><dd><%= v %></dd><% end %>
+        <% end %>
+        <% if project.url %>
+          <dt>Link</dt><dd><a href="<%= project.url %>" target="_blank" rel="noopener"><%= project.url_label || 'Visit' %> &nearr;</a></dd>
+        <% end %>
+      </dl>
+      <div class="work-text">
+        <% (project.text || []).each do |para| %>
+          <p><%= para %></p>
+        <% end %>
+      </div>
     </div>
-  </div>
+  <% end %>
 
-  <% if project.images && project.images.any? %>
-    <section class="work-images">
-      <% project.images.each do |im| %>
-        <figure>
-          <%= img.(im.src, im.caption) %>
-          <% if im.caption %><figcaption><%= im.caption %></figcaption><% end %>
-        </figure>
-      <% end %>
+  <%= gallery.(project.images, project.cols, project.wide_first != false) %>
+
+  <% (project.sections || []).each do |s| %>
+    <section class="work-section">
+      <h2 class="work-section-title"><%= s.title %></h2>
+      <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
+      <%= gallery.(s.images, s.cols, s.wide_first) %>
     </section>
   <% end %>
 
@@ -50,3 +73,5 @@
     <a href="/work/<%= next_p.slug %>/"><%= next_p.title %> &rarr;</a>
   </nav>
 </article>
+
+<div class="lightbox" hidden><img alt=""></div>

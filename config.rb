@@ -49,13 +49,22 @@ page '/*.txt', layout: false
 activate :directory_indexes  # Allows pretty URLs without .html
 
 # Define custom routes here
-page 'partials/contactme.html', layout: 'contactme'
 
-# One page per project from data/projects.yml (skips ones that link elsewhere)
+# One page per project from data/projects.yml
 ignore '/work/template.html'
 data.projects.each do |p|
-  next if p.link
-  proxy "/work/#{p.slug}/index.html", '/work/template.html',
-        locals: { project: p }, layout: 'gallery'
+  proxy "/work/#{p.slug}/index.html", '/work/template.html', locals: { project: p }
 end
-page '/index.html', layout: 'gallery'
+
+# Old addresses point to the new pages, so links on your CV etc. still work
+{
+  'planstonight'   => 'plans-tonight',
+  'wpu'            => 'wpu',
+  'kollab'         => 'kollab',
+  'supldarkmatter' => 'supl',
+  'alterphorm'     => 'alterphorm',
+  'gallery'        => 'zines-print',
+  'photography'    => 'photography'
+}.each do |old, slug|
+  redirect "#{old}/index.html", to: "/work/#{slug}/"
+end

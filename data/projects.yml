@@ -274,10 +274,11 @@
         - src: projects/Framework.png
         - src: projects/ApplicationProto.png
     - title: Final screens
-      cols: 2
-      wide_first: true
+      cols: 1
       images:
         - src: projects/Explore.png
+    - cols: 4
+      images:
         - src: projects/ScreenShotSUPL.png
         - src: projects/ScreenShotMap.png
         - src: projects/ScreenShotHelmet.png

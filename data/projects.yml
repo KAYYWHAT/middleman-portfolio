@@ -161,17 +161,22 @@
   question: What does water sound like, and can we see it?
   todo:
     - "Add your role in the group (role: ...)"
+    - "Fix the renders"
+    - "Fix the dimensions on the drawings"
   year: 2026
   tools: [rhino, grasshopper, blender, transducers]
   group: spatial
   tags: [light, sound]
   spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
-  place: "Modern Fields, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
+  place: "Modern Fields 5.0, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
+  awards:
+    - "Second place, Modern Fields 5.0"
   with: River Arumets, Philip Wen, Freya Yang
   cover: work/ying/cover-aerial.jpg
   hero: work/ying/hero.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
+    - Modern Fields 5.0 is a site-specific public space competition run by RMIT's School of Art and School of Design with the Shanghai Academy of Fine Arts (SAFA). 荧 yíng took second place.
     - A clear acrylic bowl of water sits 2.3m up on three splayed timber legs over a 2.5m base. Six surface transducers on the bowl play hydrophone recordings from the rivers into the water. The surface ripples into patterns, and sunlight passing through casts moving light onto the people standing underneath, shifting through the day.
     - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
   cols: 2

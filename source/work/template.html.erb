@@ -46,7 +46,7 @@
   <% if side %><div class="work-split"><div class="work-split-text"><% end %>
 
   <header class="work-head">
-    <h1 class="work-title"><%= project.title %><% if project.collab %> <b class="collab">× <%= project.collab %></b><% end %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
+    <h1 class="work-title"><%= project.title %><% if project.collab %> <span class="collab">× <%= project.collab %></span><% end %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
     <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
     <% if project.question %><p class="work-question"><%= project.question %></p><% end %>
   </header>

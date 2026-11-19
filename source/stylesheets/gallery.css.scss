@@ -548,5 +548,5 @@ img { display: block; width: 100%; height: auto; }
 // link to a related project, above the prev/next links
 .see-also { margin: 56px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: $soft; a { color: $ink; } }
 
-// subheadings on project pages start with an underscore, e.g. _RESEARCH
-.work-section-title::before { content: '_'; }
+// project names in the sidebar start with an underscore, e.g. _Undercurrent
+.side-group:not(.side-links) li a::before { content: '_'; }

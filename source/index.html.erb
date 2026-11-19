@@ -19,7 +19,7 @@
 
 <section class="grid">
   <% projects.each do |p| %>
-    <a class="tile" href="/work/<%= p.slug %>/" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>">
+    <a class="tile" href="/work/<%= p.slug %>/" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>"<% if p.hover_video %> data-video="/images/<%= p.hover_video %>"<% end %>>
       <div class="tile-img">
         <% if p.cover && !p.draft %>
           <%= image_tag p.cover, alt: p.title, loading: 'lazy' %>

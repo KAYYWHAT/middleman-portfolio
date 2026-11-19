@@ -49,6 +49,20 @@
     <h1 class="work-title"><%= project.title %><% if project.collab %> <span class="collab">× <%= project.collab %></span><% end %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
     <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
     <% if project.question %><p class="work-question"><%= project.question %></p><% end %>
+    <% if project.system %>
+      <%# how the piece works, from system: in projects.yml %>
+      <ol class="work-system" aria-label="System">
+        <% project.system.each_with_index do |step, n| %>
+          <li><span class="sys-n"><%= format('%02d', n + 1) %></span><%= step %></li>
+        <% end %>
+      </ol>
+    <% end %>
+    <% if project.live %>
+      <%# live data line, filled in by gallery.js; stays hidden if the feed can't load %>
+      <p class="live-line" data-live="<%= project.live %>" hidden>
+        <span class="readout-dot"></span><span class="live-text"></span><svg class="spark" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </p>
+    <% end %>
   </header>
 
   <%# to-do notes only show on your local server (middleman server), never on the live site %>

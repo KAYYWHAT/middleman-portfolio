@@ -131,3 +131,108 @@ document.addEventListener('DOMContentLoaded', () => {
     show(0);
   });
 });
+
+// Live readout under "Melbourne / Tokyo": temperature and humidity in both
+// cities from Open-Meteo (free, no key). Refreshes every 10 minutes.
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.querySelector('.side-readout');
+  if (!box) return;
+  const out = box.querySelector('.readout-text');
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.81,35.68&longitude=144.96,139.69' +
+    '&current=temperature_2m,relative_humidity_2m&timezone=auto';
+  const load = () => fetch(url)
+    .then((r) => r.json())
+    .then((d) => {
+      const [mel, tyo] = d;
+      const fmt = (code, c) => `${code} ${Math.round(c.temperature_2m)}°C ${Math.round(c.relative_humidity_2m)}%`;
+      out.textContent = `${fmt('MEL', mel.current)} · ${fmt('TYO', tyo.current)}`;
+      box.title = 'Live conditions, updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      box.hidden = false;
+    })
+    .catch(() => {});
+  load();
+  setInterval(load, 10 * 60 * 1000);
+});
+
+// Moving tiles: hover a tile with a clip (hover_video in projects.yml) and it
+// plays over the cover, then fades back out when you leave. Mouse only.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.tile[data-video]').forEach((tile) => {
+    const box = tile.querySelector('.tile-img');
+    let vid;
+    tile.addEventListener('mouseenter', () => {
+      if (!vid) {
+        vid = document.createElement('video');
+        vid.src = tile.dataset.video;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.className = 'tile-video';
+        box.appendChild(vid);
+      }
+      vid.currentTime = 0;
+      vid.play().then(() => vid.classList.add('is-playing')).catch(() => {});
+    });
+    tile.addEventListener('mouseleave', () => {
+      if (!vid) return;
+      vid.classList.remove('is-playing');
+      setTimeout(() => { if (!vid.classList.contains('is-playing')) vid.pause(); }, 500);
+    });
+  });
+});
+
+// Live lines on project pages (live: in projects.yml), each with a little
+// bar chart of the last hour.
+//  kp:        Earth's geomagnetic activity, NOAA, 1-minute estimated Kp (Undercurrent)
+//  underpass: people through the Flinders St underpass, City of Melbourne sensors (Urban Pulse)
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('.live-line');
+  if (!el) return;
+  const text = el.querySelector('.live-text');
+  const svg = el.querySelector('.spark');
+
+  const spark = (vals, max) => {
+    const w = 120 / vals.length;
+    max = max || Math.max(...vals, 1);
+    svg.innerHTML = vals.map((v, i) => {
+      const h = Math.max(1, (v / max) * 18);
+      return `<rect x="${(i * w).toFixed(2)}" y="${(18 - h).toFixed(2)}" width="${Math.max(w - 0.6, 0.4).toFixed(2)}" height="${h.toFixed(2)}"/>`;
+    }).join('');
+  };
+  const clock = (d) => d.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', timeZone: 'Australia/Melbourne' }).replace(' ', '');
+
+  const feeds = {
+    kp: () => fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json')
+      .then((r) => r.json())
+      .then((rows) => {
+        const last = rows.slice(-60).map((r) => r.estimated_kp);
+        const kp = last[last.length - 1];
+        const mood = kp >= 5 ? 'storm' : kp >= 4 ? 'active' : kp >= 3 ? 'unsettled' : 'quiet';
+        text.textContent = `Earth's magnetic field now: Kp ${kp.toFixed(1)}, ${mood}`;
+        el.title = 'NOAA Space Weather Prediction Center, estimated planetary Kp, last 60 minutes';
+        spark(last, 9);
+      }),
+    underpass: () => {
+      const url = 'https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/' +
+        'pedestrian-counting-system-past-hour-counts-per-minute/records' +
+        '?select=sensing_datetime,sum(total_of_directions)%20as%20n&where=location_id%20in%20(6,209)' +
+        '&group_by=sensing_datetime&order_by=sensing_datetime%20desc&limit=60';
+      return fetch(url).then((r) => r.json()).then((d) => {
+        const rows = d.results.slice().reverse(); // oldest first for the chart
+        const vals = rows.map((r) => r.n);
+        const total = vals.reduce((a, b) => a + b, 0);
+        const latest = new Date(rows[rows.length - 1].sensing_datetime);
+        text.textContent = `Flinders St underpass, last hour: ${total.toLocaleString()} people, up to ${clock(latest)}`;
+        el.title = 'City of Melbourne pedestrian sensors: Flinders Underpass Myki barriers and walkway, per minute';
+        spark(vals);
+      });
+    },
+  };
+
+  const run = feeds[el.dataset.live];
+  if (!run) return;
+  const load = () => run().then(() => { el.hidden = false; }).catch(() => {});
+  load();
+  setInterval(load, 60 * 1000);
+});

@@ -71,12 +71,19 @@
   group: spatial
   tags: [light, sound, projection, data]
   spec: Live EMF sensing, reactive sound and visuals, projection on recycled fishing line and reclaimed driftwood
+  live: kp
+  system:
+    - "Wire antenna in the line"
+    - "ESP32"
+    - "TouchDesigner"
+    - "Projector + speaker"
   place: "NOW: System Reset!, RMIT Building 50, Melbourne"
   with: Cooper Spyrou, Fila Oen
   role: Audiovisual system, projection mapping, rigging, exhibition poster
   awards:
     - Dean's Honourable Mention
   cover: work/undercurrent/cover.jpg
+  hover_video: work/undercurrent/hover.mp4
   side: true
   text:
     - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
@@ -170,6 +177,12 @@
   group: spatial
   tags: [light, sound]
   spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
+  system:
+    - "Hydrophone recordings"
+    - "Amplifier"
+    - "6 surface transducers"
+    - "Water in the bowl"
+    - "Moving light below"
   place: "Modern Fields 5.0, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
   awards:
     - "Second place, Modern Fields 5.0"
@@ -265,6 +278,11 @@
   group: spatial
   tags: [sound, data]
   spec: Timber, plaster, PVC, steel and e-waste, four surface transducers, field recordings from four microphones
+  system:
+    - "Field mic, contact mic, EMF recorder, hydrophone"
+    - "Layered composition"
+    - "4 surface transducers"
+    - "Timber, plaster, steel and pipe"
   place: Davisons Place, Melbourne
   awards:
     - Experimental Award
@@ -333,6 +351,11 @@
   group: spatial
   tags: [light, sound, projection]
   spec: Live audio-reactive GLSL visuals, three projectors in a V, quadraphonic sound
+  live: underpass
+  system:
+    - "Arcade recordings"
+    - "TouchDesigner, bass / highs / vocals"
+    - "3 projectors in a V + 4 speakers"
   place: SIAL Sound Studio, RMIT. Proposal for Campbell Arcade, Melbourne
   cover: work/urban-pulse/cover.jpg
   text:

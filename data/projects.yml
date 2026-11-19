@@ -158,23 +158,21 @@
 
 - slug: ying
   title: 荧 yíng
+  question: What does water sound like, and can we see it?
   todo:
-    - "Add the big question at the top (question: ...)"
-    - "Add your role in the group"
-    - "Check the opening text, the abstract was an image in the PDF so I wrote it from the slides"
-    - "Fill in Research and What went wrong below"
+    - "Add your role in the group (role: ...)"
   year: 2026
   tools: [rhino, grasshopper, blender, transducers]
   group: spatial
   tags: [light, sound]
-  spec: Timber pavilion with a clear acrylic water vessel overhead, six surface transducers, sound made visible as light
-  place: Merri Creek, Melbourne (proposal)
+  spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
+  place: "Modern Fields, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
   with: River Arumets, Philip Wen, Freya Yang
   cover: work/ying/cover.jpg
   hero: work/ying/hero.jpg
   text:
-    - 荧 (yíng) means a faint, flickering glow. The pavilion is about getting back into the body around water, the way light dances off a creek and you feel it as much as see it.
-    - A 2.5m timber ring sits on the ground with three angled timber pillars holding a clear acrylic vessel of water above your head. Six surface transducers on the vessel wall play a sound composition into the water. The water ripples, light refracts through it, and moving patterns fall over the people standing underneath.
+    - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
+    - A clear acrylic bowl of water sits 2.3m up on three splayed timber legs over a 2.5m base. Six surface transducers on the bowl play hydrophone recordings from the rivers into the water. The surface ripples into patterns, and sunlight passing through casts moving light onto the people standing underneath, shifting through the day.
     - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
   cols: 2
   images:
@@ -186,9 +184,9 @@
       caption: Concept render, light through the water
   sections:
     - title: Research
-      todo:
-        - "What you noticed at Merri Creek and why water and light"
-        - "Precedents: Lachlan Turczan, Mirror Speak and Boris Acket, Sunbeam Captured. What each one showed you"
+      text:
+        - We started by sitting quietly by the creek, sketching and listening before drawing any conclusions. We talked to the crews spraying invasive species, which showed how much human care keeps the creek going. Then we lowered a hydrophone in. Under a quiet-looking stretch of water we heard animals moving and the pull of the current, and that became the starting point.
+        - "Two precedents shaped it. Lachlan Turczan's Mirror Speak uses surface transducers to turn sound into moving light on water, and Boris Acket's Sunbeam Captured recreates a sunbeam crossing water. Both make water something you feel with your whole body."
     - title: Merri Creek
       cols: 3
       images:
@@ -217,10 +215,33 @@
           caption: Sound you can see
         - src: work/ying/13.jpg
           caption: Structure, 2.5m base, 2.3m high
+    - title: Structure
+      text:
+        - Once the form settled into a raised bowl on a round base, we tested six support structures in Rhino. Straight, split, slatted, crossed and splayed legs each traded stability against light and sight lines, and the split versions cast their own shadows. We went with three splayed timber legs, the simplest to actually build. The bowl holds about 180 litres, around 180kg, carried through mortise and tenon joints with steel brackets hidden inside.
+      cols: 3
+      crop: landscape
+      images:
+        - src: work/ying/cad-study-1.jpg
+        - src: work/ying/cad-study-2.jpg
+        - src: work/ying/cad-study-3.jpg
+        - src: work/ying/cad-study-4.jpg
+        - src: work/ying/cad-study-5.jpg
+        - src: work/ying/cad-study-6.jpg
+    - cols: 4
+      crop: square
+      images:
+        - src: work/ying/cad-exploded.jpg
+          caption: Final form, exploded
+        - src: work/ying/cad-elevation.jpg
+          caption: Elevation
+        - src: work/ying/cad-plan.jpg
+          caption: Plan
+        - src: work/ying/cad-plan-pads.jpg
+          caption: Transducer positions under the bowl
     - title: What went wrong
-      todo:
-        - "What the bowl tests got wrong or surprised you"
-        - "What changed between the first sketches and the final form"
+      text:
+        - Some early sketches went too far. A shrine with an ornamental roof felt like too much for the site, and a version that siphoned water up and rained it on visitors raised a real question. Do people actually want to get wet?
+        - The bowl tests showed that small changes in frequency or light had effects we'd never have predicted on paper, so testing by hand mattered as much as research. The hardest part was designing for Jianghai Village without ever going there, which pushed us to think about how a site can be carried and shared.
 
 - slug: unconscious-city
   title: The Unconscious City

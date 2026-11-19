@@ -64,7 +64,8 @@ end
   'supldarkmatter' => 'supl',
   'alterphorm'     => 'alterphorm',
   'gallery'        => 'zines-print',
-  'photography'    => 'photography'
+  'photography'    => 'photography',
+  'work/unconscious-city' => 'growing-signals'
 }.each do |old, slug|
   redirect "#{old}/index.html", to: "/work/#{slug}/"
 end

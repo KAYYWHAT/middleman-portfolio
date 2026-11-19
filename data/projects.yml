@@ -168,7 +168,7 @@
   spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
   place: "Modern Fields, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
   with: River Arumets, Philip Wen, Freya Yang
-  cover: work/ying/cover.jpg
+  cover: work/ying/cover-hd.jpg
   hero: work/ying/hero.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
@@ -176,7 +176,7 @@
     - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
   cols: 2
   images:
-    - src: work/ying/01.jpg
+    - src: work/ying/render-golden.jpg
       caption: Concept render, the pavilion at golden hour
     - src: work/ying/02.jpg
       caption: Concept render, lit at night
@@ -213,7 +213,7 @@
           caption: Transducer under an acrylic bowl
         - src: work/ying/12.jpg
           caption: Sound you can see
-        - src: work/ying/13.jpg
+        - src: work/ying/drawing.jpg
           caption: Structure, 2.5m base, 2.3m high
     - title: Structure
       text:
@@ -243,8 +243,8 @@
         - Some early sketches went too far. A shrine with an ornamental roof felt like too much for the site, and a version that siphoned water up and rained it on visitors raised a real question. Do people actually want to get wet?
         - The bowl tests showed that small changes in frequency or light had effects we'd never have predicted on paper, so testing by hand mattered as much as research. The hardest part was designing for Jianghai Village without ever going there, which pushed us to think about how a site can be carried and shared.
 
-- slug: unconscious-city
-  title: The Unconscious City
+- slug: growing-signals
+  title: Growing Signals
   question: What is the city saying when no one is listening?
   todo:
     - "Swap in high-res photos for the screenshots"
@@ -260,7 +260,7 @@
   awards:
     - Experimental Award
     - Dean's Honourable Mention
-  cover: work/unconscious-city/cover.jpg
+  cover: work/growing-signals/cover.jpg
   side: true
   text:
     - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.
@@ -269,11 +269,11 @@
   cols: 3
   wide_first: false
   images:
-    - src: work/unconscious-city/02.jpg
+    - src: work/growing-signals/02.jpg
       caption: Back in the lane
-    - src: work/unconscious-city/03.jpg
+    - src: work/growing-signals/03.jpg
       caption: Inside, transducers and wiring
-    - src: work/unconscious-city/04.jpg
+    - src: work/growing-signals/04.jpg
       caption: Plaster and e-waste surface
   sections:
     - title: Research
@@ -284,27 +284,27 @@
     - title: Listening to the site
       cols: 2
       images:
-        - src: work/unconscious-city/05.jpg
+        - src: work/growing-signals/05.jpg
           caption: Davisons Place
-        - src: work/unconscious-city/06.jpg
+        - src: work/growing-signals/06.jpg
           caption: Rubbings and field notes
     - title: Building it
       text:
         - The first finger-joint prototype couldn't take the heavier wood, so we moved to butt joins, a nail gun and PVC glue. Plaster on the outside picked up the textures of the lane.
       cols: 2
       images:
-        - src: work/unconscious-city/07.jpg
+        - src: work/growing-signals/07.jpg
           caption: Concept sketches
-        - src: work/unconscious-city/08.jpg
+        - src: work/growing-signals/08.jpg
           caption: Frame and pipes
-        - src: work/unconscious-city/09.jpg
+        - src: work/growing-signals/09.jpg
           caption: Plastered
-        - src: work/unconscious-city/10.jpg
+        - src: work/growing-signals/10.jpg
           caption: Wiring the transducers
     - title: The composition
       cols: 1
       images:
-        - src: work/unconscious-city/11.jpg
+        - src: work/growing-signals/11.jpg
           caption: Layering the recordings
     - title: What went wrong
       todo:

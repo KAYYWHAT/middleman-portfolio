@@ -433,3 +433,40 @@ img { display: block; width: 100%; height: auto; }
 }
 
 .work-images video { display: block; width: 100%; height: auto; background: #000; }
+
+// side layout (side: true in projects.yml): text on the left, the full
+// portrait image on the right, uncropped. The image stays put while you scroll the text.
+.work-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-bottom: 72px;
+
+  .work-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin: 32px 0 0;
+  }
+}
+
+.work-hero.work-hero-side {
+  margin: 0;
+  position: sticky;
+  top: 24px;
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+    margin-left: auto;
+    cursor: zoom-in;
+  }
+}
+
+@media (max-width: 820px) {
+  .work-split { grid-template-columns: 1fr; gap: 24px; }
+  .work-hero.work-hero-side { position: static; order: -1; img { margin: 0 auto; } }
+}

@@ -79,6 +79,7 @@
   awards:
     - Dean's Honourable Mention
   cover: work/undercurrent/cover.jpg
+  side: true
   text:
     - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
     - Undercurrent asks what that might look and feel like to us. Hundreds of recycled fishing lines are threaded through reclaimed driftwood, strung like the web of cables across the ocean floor. A wire antenna woven through the line reads the electric field in the room. When the room is still you hear a steady static hum. Walk up and your body bends the field, and the piece crackles, a synth comes in and the visuals speed up.
@@ -230,6 +231,7 @@
     - Experimental Award
     - Dean's Honourable Mention
   cover: work/unconscious-city/cover.jpg
+  side: true
   text:
     - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.
     - We recorded the lane with four microphones, a field mic, a contact mic, an EMF recorder and a hydrophone, and layered the recordings into one composition that moves between the electromagnetic and the organic.

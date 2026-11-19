@@ -30,16 +30,20 @@
     out << '</section>'
   }
 %>
-<article class="work">
+<% side = project.side && !project.video && project.hero != false %>
+<article class="work<%= ' work-side' if side %>">
   <% if project.video %>
     <figure class="work-hero work-video">
       <iframe src="https://www.youtube-nocookie.com/embed/<%= project.video %>" title="<%= project.title %>" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </figure>
-  <% elsif project.hero != false %>
+  <% elsif project.hero != false && !side %>
     <figure class="work-hero">
       <%= img.(project.hero || project.cover, project.title) %>
     </figure>
   <% end %>
+
+  <%# side: true in projects.yml puts the text on the left and the full portrait image on the right %>
+  <% if side %><div class="work-split"><div class="work-split-text"><% end %>
 
   <header class="work-head">
     <h1 class="work-title"><%= project.title %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
@@ -74,6 +78,14 @@
         <% end %>
       </div>
     </div>
+  <% end %>
+
+  <% if side %>
+    </div>
+    <figure class="work-hero work-hero-side">
+      <%= img.(project.hero || project.cover, project.title) %>
+    </figure>
+  </div>
   <% end %>
 
   <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>

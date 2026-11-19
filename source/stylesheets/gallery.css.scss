@@ -476,3 +476,7 @@ img { display: block; width: 100%; height: auto; }
 
 // short note after a project name on the home grid, e.g. (2nd place)
 .tile-note { color: $soft; }
+
+// partner shown after a project name, e.g. 荧 yíng × SAFA
+.collab { font-weight: 500; color: $ink; white-space: nowrap; }
+.work-title .collab { font-weight: 500; }

@@ -10,7 +10,7 @@
       <ul>
         <% items.each do |p| %>
           <li class="<%= 'is-current' if current == p.slug %>">
-            <a href="/work/<%= p.slug %>/"><%= p.title %></a><% if p.year %> <span class="side-year"><%= p.year %></span><% end %>
+            <a href="/work/<%= p.slug %>/"><%= p.title %><% if p.collab %> <span class="collab">× <%= p.collab %></span><% end %></a><% if p.year %> <span class="side-year"><%= p.year %></span><% end %>
           </li>
         <% end %>
       </ul>

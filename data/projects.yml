@@ -12,7 +12,7 @@
 # draft:  true shows a grey "image to come" tile until real images go in
 
 - slug: sonder-hangar
-  title: Sonder Festival, The Hangar
+  title: Sonder Festival
   question: How might we give the Hangar more depth and expression through materiality?
   todo:
     - "Check with the organisers before this goes live"
@@ -158,6 +158,7 @@
 
 - slug: ying
   title: 荧 yíng
+  note: 2nd place
   question: What does water sound like, and can we see it?
   todo:
     - "Add your role in the group (role: ...)"

@@ -27,7 +27,7 @@
           <span class="ph">image to come</span>
         <% end %>
       </div>
-      <p class="tile-cap"><span><%= p.title %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
+      <p class="tile-cap"><span><%= p.title %><% if p.note %> <span class="tile-note">(<%= p.note %>)</span><% end %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
     </a>
   <% end %>
 </section>

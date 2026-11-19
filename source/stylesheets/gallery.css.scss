@@ -473,3 +473,6 @@ img { display: block; width: 100%; height: auto; }
 
 // single-row contact sheet that stretches to the full width (crop: rows fill)
 .work-images.crop-rows.fill::after { display: none; }
+
+// short note after a project name on the home grid, e.g. (2nd place)
+.tile-note { color: $soft; }

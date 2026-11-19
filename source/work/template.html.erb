@@ -91,13 +91,18 @@
   <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>
 
   <% (project.sections || []).each do |s| %>
-    <% next unless s.images || s.text || (development? && s.todo) %>
+    <% next unless s.images || s.text || s.video || (development? && s.todo) %>
     <section class="work-section<%= ' no-title' unless s.title %>">
       <% if s.title %><h2 class="work-section-title"><%= s.title %></h2><% end %>
       <% if development? && s.todo %>
         <aside class="todo"><ul><% s.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>
       <% end %>
       <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
+      <% if s.video %>
+        <figure class="work-video work-section-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/<%= s.video %>" title="<%= s.title %>" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </figure>
+      <% end %>
       <%= gallery.(s.images, s.cols, s.wide_first, s.crop) %>
     </section>
   <% end %>

@@ -65,7 +65,8 @@ end
   'alterphorm'     => 'alterphorm',
   'gallery'        => 'zines-print',
   'photography'    => 'photography',
-  'work/unconscious-city' => 'growing-signals'
+  'work/unconscious-city' => 'growing-signals',
+  'work/sankofa-flora'   => 'wpu'
 }.each do |old, slug|
   redirect "#{old}/index.html", to: "/work/#{slug}/"
 end

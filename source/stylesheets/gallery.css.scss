@@ -550,3 +550,5 @@ img { display: block; width: 100%; height: auto; }
 
 // project names in the sidebar start with an underscore, e.g. _Undercurrent
 .side-group:not(.side-links) li a::before { content: '_'; }
+
+.work-section-video { margin: 0 0 28px; }

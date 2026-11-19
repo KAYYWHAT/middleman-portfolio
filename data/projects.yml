@@ -63,7 +63,6 @@
   title: Undercurrent
   question: What might weather feel like to an animal that can sense electromagnetism?
   todo:
-    - "Swap in high-res photos for the screenshots"
     - "Research: add 1-2 of your own research images if you want them (precedent photos aren't yours to post)"
     - "Process: early prototypes (steel wire base, fishing line tests, projection tests on line colour and thickness) and what each one taught you"
     - "Check your role line reads right"
@@ -85,15 +84,22 @@
     - The projection doesn't sit flat on anything. It catches on each line and breaks up through the gaps, so the image only exists where the light hits.
     - I led the audiovisual side, building the sound and visuals in TouchDesigner off the live sensor readings, and did the projection mapping, rigging and exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
   images:
-    - src: work/undercurrent/02.jpg
+    - src: work/undercurrent/night-wide.jpg
+      caption: "Opening night at NOW: System Reset!"
+    - src: work/undercurrent/live.jpg
+      video: work/undercurrent/live.mp4
+      caption: The projection moving across the line
+    - src: work/undercurrent/night-lit.jpg
       caption: Projection catching on the line
-    - src: work/undercurrent/03.jpg
-      caption: Opening night
-    - src: work/undercurrent/04.jpg
-      caption: In the gallery
-    - src: work/undercurrent/05.jpg
-      caption: Lit up in the dark
+    - src: work/undercurrent/night-hands.jpg
+      caption: Visitors reaching in to set it off
+    - src: work/undercurrent/night-crowd.jpg
   sections:
+    - cols: 3
+      images:
+        - src: work/undercurrent/detail-1.jpg
+        - src: work/undercurrent/detail-2.jpg
+        - src: work/undercurrent/detail-3.jpg
     - title: Research
       text:
         - Over 95% of intercontinental data, voice and internet traffic runs through cables on the sea floor. The cables are armoured, but that doesn't stop their EMFs leaking out, and saltwater carries them further than they'd ever travel on land.
@@ -104,12 +110,16 @@
         - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
       cols: 3
       images:
-        - src: work/undercurrent/06.jpg
-          caption: Line threaded through the driftwood
-        - src: work/undercurrent/07.jpg
-          caption: Threading hundreds of lines
-        - src: work/undercurrent/08.jpg
+        - src: work/undercurrent/build-team.jpg
+          caption: Building it in the gallery
+        - src: work/undercurrent/build-stringing.jpg
           caption: Stringing the line
+        - src: work/undercurrent/build-swages.jpg
+          caption: Crimping the swages
+        - src: work/undercurrent/build-projector.jpg
+          caption: Rigging the projector from the ceiling
+        - src: work/undercurrent/build-first-light.jpg
+          caption: First light in the studio
     - title: Visuals and poster
       text:
         - The visuals were built live in TouchDesigner off the sensor feed. Calm readings sit in slow, layered textures, and a spike from someone walking up breaks them into fast horizontal glitches. I designed the exhibition poster from the same visual language.
@@ -127,7 +137,7 @@
           caption: Field disturbed
     - cols: 2
       images:
-        - src: work/undercurrent/poster.jpg
+        - src: work/undercurrent/poster-hd.jpg
           caption: Exhibition poster
     - title: The system
       text:

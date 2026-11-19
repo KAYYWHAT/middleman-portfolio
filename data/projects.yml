@@ -472,7 +472,7 @@
   spec: Brand identity, menu and print for a one-night Indonesian dinner
   place: Melbourne
   role: Concept, branding, menu and print design
-  cover: work/gisele/cover.jpg
+  cover: work/gisele/cover-centred.jpg
   hero: work/gisele/logo.jpg
   text:
     - Gisèle is one table, one night, one menu. An Indonesian dinner in four courses, built around four words. Équilibre, Le Gage, L'Offrande and Espiègle. Balance, loyalty, giving and play.
@@ -561,7 +561,7 @@
   group: photo
   tags: [branding]
   spec: Zines, posters and flyers
-  cover: projects/tile-zines.jpg
+  cover: projects/tile-zines-2.jpg
   hero: false
   sections:
     - title: Tokyo Circus 2022, mock zine

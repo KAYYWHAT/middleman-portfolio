@@ -12,7 +12,7 @@
   </div>
   <div class="filter-row filter-row-tags">
     <% tag_counts.each do |tag, n| %>
-      <button class="filter" data-filter="<%= tag %>"><%= tag.capitalize %><sup><%= n %></sup></button>
+      <button class="filter" data-filter="<%= tag %>"><%= { 'photo' => 'Photography' }[tag] || tag.capitalize %><sup><%= n %></sup></button>
     <% end %>
   </div>
 </header>

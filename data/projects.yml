@@ -381,7 +381,7 @@
   tags: [web]
   spec: Web app
   place: Le Wagon Tokyo, final project
-  cover: projects/WebCoverPlan.png
+  cover: projects/tile-plans-tonight.jpg
   hero: projects/Plans-Tonight-Show-1.png
   url: https://www.planstonight.lol
   url_label: planstonight.lol
@@ -406,7 +406,7 @@
   tags: [web]
   spec: Web app
   place: Tokyo
-  cover: projects/kollabWebCover-min.png
+  cover: projects/tile-kollab.jpg
   hero: projects/Kollab-Mock-Home-min.png
   url: https://kollabart-5a9192f4e8a9.herokuapp.com/
   url_label: Live app
@@ -427,7 +427,7 @@
   tags: [web, branding]
   spec: UX research, branding and app prototype
   place: Stawell Underground Physics Laboratory, Victoria
-  cover: projects/Suplbanner.jpg
+  cover: projects/tile-supl.jpg
   hero: projects/Stawell.jpeg
   text:
     - SUPL is an underground lab 1km below Stawell, Victoria, joining the global search for dark matter. Being that deep cuts out cosmic interference, which makes it one of the most advanced labs in the southern hemisphere.
@@ -460,6 +460,45 @@
         - src: projects/ScreenShotHelmet.png
         - src: projects/ScreenShotNFT.png
 
+- slug: gisele
+  title: Gisèle
+  todo:
+    - "Check the story and course text reads right"
+    - "Add a photo of the real night if you have one (table, food, people)"
+  year: 2026
+  tools: [illustrator, photoshop, indesign]
+  group: web
+  tags: [branding]
+  spec: Brand identity, menu and print for a one-night Indonesian dinner
+  place: Melbourne
+  role: Concept, branding, menu and print design
+  cover: work/gisele/cover.jpg
+  hero: work/gisele/logo.jpg
+  text:
+    - Gisèle is one table, one night, one menu. An Indonesian dinner in four courses, built around four words. Équilibre, Le Gage, L'Offrande and Espiègle. Balance, loyalty, giving and play.
+    - The name comes from Fisela, an Indonesian name with its roots in the French Gisèle. That mix sits at the centre of the whole thing. Indonesian flavour, French names, a pledge made in four courses.
+    - Each course carries one idea. A seared scallop cut with sambal and lime for balance, sate ayam shared between hands for loyalty, a whole grilled fish portioned at the table for giving, and a folded martabak torn apart at the end for play.
+  cols: 2
+  images:
+    - src: work/gisele/menu.jpg
+      caption: Menu
+    - src: work/gisele/pattern-plate.jpg
+    - src: work/gisele/signage.jpg
+  sections:
+    - title: Identity
+      text:
+        - A warm, earthy palette of terracotta, olive, cream, espresso and turmeric. BD Terminal sits against a classic serif, and a hand-drawn flower mark runs through the menu, plates, signage and pattern.
+      cols: 2
+      images:
+        - src: work/gisele/palette.jpg
+          caption: Palette
+        - src: work/gisele/type.jpg
+          caption: Type
+        - src: work/gisele/four-courses.jpg
+          caption: Four courses, four promises
+        - src: work/gisele/pattern.jpg
+          caption: Pattern
+
 - slug: wpu
   title: WPÜ Shinjuku
   year: 2025
@@ -467,14 +506,12 @@
   tags: [branding]
   spec: Pitch deck and posters, Room Next Door
   place: Shinjuku, Tokyo
-  cover: projects/WPUWebCover.png
-  hero: false
+  cover: projects/tile-wpu.jpg
+  hero: projects/Wpu_Pitch1.png
   text:
     - Draft. Add a couple of lines on what WPÜ and Room Next Door are and what you made for them.
-  cols: 2
-  wide_first: false
+  crop: carousel
   images:
-    - src: projects/Wpu_Pitch1.png
     - src: projects/Wpu_Pitch2.png
     - src: projects/Wpu_Pitch3.png
     - src: projects/Wpu_Pitch4.png
@@ -489,14 +526,15 @@
     - src: projects/Wpu_Pitch13.png
     - src: projects/Wpu_Pitch14.png
   sections:
-    - title: Room Next Door posters
+    - title: Event flyers
+      text:
+        - Flyers for nights at WPÜ.
       cols: 2
       images:
         - src: projects/Poster_1-min.png
         - src: projects/Poster_2-min.png
         - src: projects/Poster_3-min.png
         - src: projects/Poster_4-min.png
-
 - slug: alterphorm
   title: Alterphorm
   tools: [illustrator, photoshop, premiere]
@@ -505,7 +543,7 @@
   tags: [branding]
   spec: Brand, apparel and film
   place: Melbourne
-  cover: projects/Alterphorm-Logo.png
+  cover: projects/tile-alterphorm.jpg
   video: Ab6wLRUVB2s
   text:
     - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.
@@ -523,7 +561,7 @@
   group: photo
   tags: [branding]
   spec: Zines, posters and flyers
-  cover: projects/Zineposter2-min.png
+  cover: projects/tile-zines.jpg
   hero: false
   sections:
     - title: Tokyo Circus 2022, mock zine
@@ -565,7 +603,7 @@
   year: "2023–25"
   group: photo
   tags: [photo]
-  cover: projects/C0U6080-R1-18-7.jpg
+  cover: projects/photo-cover-crowd.jpg
   hero: false
   cols: 6
   crop: tall

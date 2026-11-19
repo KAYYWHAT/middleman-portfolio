@@ -582,10 +582,9 @@
   text:
     - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.
     - The people who've spent hours living like this share an understanding of each other. Those creative habits are how we build our own character and end up at our ALTERPHORM of thinking, for better or worse.
-  cols: 2
+  cols: 1
   images:
     - src: projects/AP_LogoLabel.png
-    - src: projects/TShirtMockup.png
     - src: projects/TShirtMockup2.png
 
 - slug: zines-print

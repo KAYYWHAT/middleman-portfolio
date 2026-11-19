@@ -381,7 +381,7 @@
   tags: [web]
   spec: Web app
   place: Le Wagon Tokyo, final project
-  cover: projects/tile-plans-tonight.jpg
+  cover: projects/tile-plans-tonight-grid.jpg
   hero: projects/Plans-Tonight-Show-1.png
   url: https://www.planstonight.lol
   url_label: planstonight.lol
@@ -406,7 +406,7 @@
   tags: [web]
   spec: Web app
   place: Tokyo
-  cover: projects/tile-kollab.jpg
+  cover: projects/tile-kollab-combo.jpg
   hero: projects/Kollab-Mock-Home-min.png
   url: https://kollabart-5a9192f4e8a9.herokuapp.com/
   url_label: Live app
@@ -420,14 +420,14 @@
     - src: projects/Kollab-Application-min.png
 
 - slug: supl
-  title: SUPL
+  title: Stawell Underground Physics Lab
   tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
   year: 2022
   group: web
   tags: [web, branding]
   spec: UX research, branding and app prototype
   place: Stawell Underground Physics Laboratory, Victoria
-  cover: projects/tile-supl.jpg
+  cover: projects/tile-supl-photo.jpg
   hero: projects/Stawell.jpeg
   text:
     - SUPL is an underground lab 1km below Stawell, Victoria, joining the global search for dark matter. Being that deep cuts out cosmic interference, which makes it one of the most advanced labs in the southern hemisphere.
@@ -554,7 +554,7 @@
   tags: [branding]
   spec: Brand, apparel and film
   place: Melbourne
-  cover: projects/tile-alterphorm.jpg
+  cover: projects/tile-alterphorm-white.jpg
   video: Ab6wLRUVB2s
   text:
     - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.

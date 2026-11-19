@@ -1,13 +1,16 @@
 <%
-  projects = projects_in_order
+  # Home: a loose collage. Each project gets a row of one or two photos at their
+  # own shape, placed slightly differently each time so it feels hand-laid.
+  # Click any photo to open the project.
+  projects = projects_in_order.reject { |p| p.draft || p.cover.nil? }
   order = %w[light sound projection stage data web branding photo]
-  tag_counts = projects.flat_map { |p| p.tags || [] }.tally.sort_by { |t, _| order.index(t) || 99 }
+  tag_counts = projects_in_order.flat_map { |p| p.tags || [] }.tally.sort_by { |t, _| order.index(t) || 99 }
 %>
 <header class="filters" role="toolbar" aria-label="Filter work">
   <div class="filter-row">
-    <button class="filter is-on" data-filter="all">All<sup><%= projects.size %></sup></button>
+    <button class="filter is-on" data-filter="all">All<sup><%= projects_in_order.size %></sup></button>
     <% project_groups.each do |key, label| %>
-      <button class="filter" data-filter="<%= key %>"><%= label %><sup><%= projects.count { |p| p.group == key } %></sup></button>
+      <button class="filter" data-filter="<%= key %>"><%= label %><sup><%= projects_in_order.count { |p| p.group == key } %></sup></button>
     <% end %>
   </div>
   <div class="filter-row filter-row-tags">
@@ -17,17 +20,21 @@
   </div>
 </header>
 
-<section class="grid">
-  <% projects.each do |p| %>
-    <a class="tile" href="/work/<%= p.slug %>/" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>">
-      <div class="tile-img">
-        <% if p.cover && !p.draft %>
-          <%= image_tag p.cover, alt: p.title, loading: 'lazy' %>
-        <% else %>
-          <span class="ph">image to come</span>
-        <% end %>
-      </div>
-      <p class="tile-cap"><span><%= p.title %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
-    </a>
+<section class="collage">
+  <% projects.each_with_index do |p, i| %>
+    <%
+      second = (p.images || []).find { |im| im.src && !im.video && im.src != p.cover }
+      pics = [p.cover, (second && second.src)].compact
+      pics = pics.reverse if i.odd? && pics.size == 2
+      layout = pics.size == 2 ? "pair pair-#{i % 3}" : "solo solo-#{i % 3}"
+    %>
+    <div class="c-row tile <%= layout %>" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>">
+      <% pics.each do |src| %>
+        <a class="c-pic" href="/work/<%= p.slug %>/">
+          <%= image_tag src, alt: p.title, loading: (i < 2 ? 'eager' : 'lazy') %>
+          <span class="c-cap"><%= p.title %><% if p.year %> <em><%= p.year %></em><% end %></span>
+        </a>
+      <% end %>
+    </div>
   <% end %>
 </section>

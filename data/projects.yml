@@ -187,7 +187,7 @@
   awards:
     - "Second place, Modern Fields 5.0"
   with: River Arumets, Philip Wen, Freya Yang
-  cover: work/ying/cover-touch-2.jpg
+  cover: work/ying/cover-touch-3.jpg
   hero: work/ying/hero.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
@@ -633,6 +633,14 @@
 
 - slug: photography
   title: Festival Photography
+  todo:
+    - "Split the photos into a section per festival, spread evenly:"
+    - "Beyond The Valley 2024"
+    - "Let Them Eat Cake 2024"
+    - "Pitch 2024"
+    - "Gojuichi Festival, Japan"
+    - "Tokyo 2022–23"
+    - "Loved Tokyo 2025"
   year: "2023–25"
   group: photo
   tags: [photo]

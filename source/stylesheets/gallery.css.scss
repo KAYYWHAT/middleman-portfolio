@@ -470,3 +470,6 @@ img { display: block; width: 100%; height: auto; }
   .work-split { grid-template-columns: 1fr; gap: 24px; }
   .work-hero.work-hero-side { position: static; order: -1; img { margin: 0 auto; } }
 }
+
+// single-row contact sheet that stretches to the full width (crop: rows fill)
+.work-images.crop-rows.fill::after { display: none; }

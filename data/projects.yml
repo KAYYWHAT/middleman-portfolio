@@ -168,7 +168,7 @@
   spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
   place: "Modern Fields, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
   with: River Arumets, Philip Wen, Freya Yang
-  cover: work/ying/cover-hd.jpg
+  cover: work/ying/cover-aerial.jpg
   hero: work/ying/hero.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
@@ -176,12 +176,14 @@
     - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
   cols: 2
   images:
-    - src: work/ying/render-golden.jpg
-      caption: Concept render, the pavilion at golden hour
-    - src: work/ying/02.jpg
-      caption: Concept render, lit at night
-    - src: work/ying/03.jpg
-      caption: Concept render, light through the water
+    - src: work/ying/render-aerial.jpg
+      caption: Concept render, golden hour
+    - src: work/ying/render-sunset.jpg
+    - src: work/ying/render-night.jpg
+      caption: Lit at night
+    - src: work/ying/render-touch.jpg
+      caption: Light through the water
+    - src: work/ying/render-hand.jpg
   sections:
     - title: Research
       text:
@@ -206,31 +208,31 @@
           caption: Vessel and platform sketches
     - title: Testing
       cols: 4
+      crop: rows fill
       images:
-        - src: work/ying/10.jpg
+        - src: work/ying/test-light.jpg
           caption: Prototyping water and light
-        - src: work/ying/11.jpg
+        - src: work/ying/test-bowl-1c.jpg
           caption: Transducer under an acrylic bowl
-        - src: work/ying/12.jpg
+        - src: work/ying/test-bowl-2c.jpg
           caption: Sound you can see
-        - src: work/ying/drawing.jpg
+        - src: work/ying/drawing-white.jpg
           caption: Structure, 2.5m base, 2.3m high
     - title: Structure
       text:
         - Once the form settled into a raised bowl on a round base, we tested six support structures in Rhino. Straight, split, slatted, crossed and splayed legs each traded stability against light and sight lines, and the split versions cast their own shadows. We went with three splayed timber legs, the simplest to actually build. The bowl holds about 180 litres, around 180kg, carried through mortise and tenon joints with steel brackets hidden inside.
       cols: 3
-      crop: landscape
       images:
-        - src: work/ying/cad-study-1.jpg
-        - src: work/ying/cad-study-2.jpg
-        - src: work/ying/cad-study-3.jpg
-        - src: work/ying/cad-study-4.jpg
-        - src: work/ying/cad-study-5.jpg
-        - src: work/ying/cad-study-6.jpg
+        - src: work/ying/study-1w.jpg
+        - src: work/ying/study-2.jpg
+        - src: work/ying/study-3.jpg
+        - src: work/ying/study-4.jpg
+        - src: work/ying/study-5.jpg
+        - src: work/ying/study-6.jpg
     - cols: 4
-      crop: square
+      crop: rows fill
       images:
-        - src: work/ying/cad-exploded.jpg
+        - src: work/ying/exploded.jpg
           caption: Final form, exploded
         - src: work/ying/cad-elevation.jpg
           caption: Elevation

@@ -1,0 +1,41 @@
+---
+title: Artist
+---
+<article class="artist">
+  <%# to-do notes only show on your local server %>
+  <% if development? %>
+    <aside class="todo"><strong>To do</strong><ul>
+      <li>Read the bio and change anything that doesn't sound like you</li>
+      <li>Add photos: you at work, installs, shows, behind the decks (coming next week)</li>
+    </ul></aside>
+  <% end %>
+
+  <div class="artist-grid">
+    <div class="artist-text">
+      <h1 class="work-title">Cadeyrn Rattur <span>(Kay)</span></h1>
+      <p class="work-spec">Designer and artist. Spatial, Sound and Light. Melbourne / Tokyo</p>
+
+      <div class="work-text">
+        <p>I'm Kay, a designer and artist working between Melbourne and Tokyo. I make spatial work with sound and light: installations people walk into and set off just by being there, and stages that change how a room feels.</p>
+        <p>Most of what I make starts with something you can't see. Electromagnetic fields leaking off subsea cables, the sound of a creek underwater, the hum of a laneway. I use sensors, TouchDesigner and surface transducers to pull those signals out and turn them into something you can see, hear and feel.</p>
+        <p>A lot of it comes from music. I run Revolver Thursdays at Loved Gallery, book and manage artists, and bring Australian artists over to tour Japan. Before that I taught English in Japan, worked on immersive experiences at an art gallery, and helped artists lay out their shows at WPÜ in Shinjuku.</p>
+        <p>I'm finishing a Master of Design and Innovation Technology at RMIT, after a Bachelor of Innovation and Design Technology at Swinburne, and moving further into installation and stage design.</p>
+      </div>
+
+      <dl class="work-meta artist-meta">
+        <dt>Based</dt><dd>Melbourne and Tokyo</dd>
+        <dt>Languages</dt><dd>English, Japanese</dd>
+        <dt>Study</dt><dd>Master of Design and Innovation Technology, RMIT<br>Bachelor of Innovation and Design Technology, Swinburne</dd>
+        <dt>Recognition</dt><dd>Second place, Modern Fields 5.0 (荧 yíng)<br>Experimental Award, RMIT (Growing Signals)<br>Dean's Honourable Mention, RMIT (Growing Signals, Undercurrent)</dd>
+        <dt>Now</dt><dd>Revolver Thursdays, Loved Gallery</dd>
+        <dt>Contact</dt><dd><a href="/contact/">Get in touch &rarr;</a></dd>
+      </dl>
+    </div>
+
+    <figure class="artist-portrait">
+      <%= image_tag 'projects/kay-portrait.jpg', alt: 'Kay' %>
+    </figure>
+  </div>
+
+  <%# photos go here once you have them, as a work-images gallery like the project pages %>
+</article>

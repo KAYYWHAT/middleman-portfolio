@@ -3,6 +3,7 @@
   <p class="side-line">Spatial, Sound and Light.<br>Melbourne / Tokyo</p>
   <%# live conditions in both cities, filled in by gallery.js (hidden if it can't load) %>
   <p class="side-readout" hidden><span class="readout-dot"></span><span class="readout-text"></span></p>
+  <a href="/artist/" class="side-about<%= ' is-current' if current_page.url.start_with?('/artist') %>">About &rarr;</a>
 
   <% project_groups.each do |key, label| %>
     <% items = projects_in_order.select { |p| p.group == key } %>

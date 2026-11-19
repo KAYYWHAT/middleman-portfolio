@@ -479,3 +479,7 @@ img { display: block; width: 100%; height: auto; }
 
 // partner shown after a project name, e.g. 荧 yíng × SAFA
 .collab { font-weight: inherit; white-space: nowrap; }
+
+// tiles fade in when a filter shows them
+@keyframes tile-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.grid .tile:not(.is-hidden) { animation: tile-in 0.3s ease; }

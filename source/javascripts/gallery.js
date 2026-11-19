@@ -12,17 +12,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const tags = (t.dataset.tags || '').split(' ');
       t.classList.toggle('is-hidden', f !== 'all' && !tags.includes(f));
     });
+    return f;
+  };
+
+  // the filter you clicked; hovering previews another one until you move away
+  let chosen = 'all';
+  const show = (f) => {
+    tiles.forEach((t) => {
+      const tags = (t.dataset.tags || '').split(' ');
+      t.classList.toggle('is-hidden', f !== 'all' && !tags.includes(f));
+    });
   };
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
       history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-      apply(f);
+      chosen = apply(f);
+    });
+    // hover preview, mouse only (touch screens just use the click)
+    btn.addEventListener('mouseenter', (e) => {
+      if (window.matchMedia('(hover: hover)').matches) show(btn.dataset.filter);
     });
   });
 
-  const fromHash = () => apply(location.hash.slice(1) || 'all');
+  const bar = document.querySelector('.filters');
+  if (bar) bar.addEventListener('mouseleave', () => show(chosen));
+
+  const fromHash = () => { chosen = apply(location.hash.slice(1) || 'all'); };
   window.addEventListener('hashchange', fromHash);
   fromHash();
 });

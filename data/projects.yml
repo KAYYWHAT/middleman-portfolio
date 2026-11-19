@@ -109,6 +109,25 @@
           caption: Threading hundreds of lines
         - src: work/undercurrent/08.jpg
           caption: Stringing the line
+    - title: Visuals and poster
+      text:
+        - The visuals were built live in TouchDesigner off the sensor feed. Calm readings sit in slow, layered textures, and a spike from someone walking up breaks them into fast horizontal glitches. I designed the exhibition poster from the same visual language.
+      cols: 3
+      wide_first: true
+      images:
+        - src: work/undercurrent/loop.jpg
+          video: work/undercurrent/loop.mp4
+          caption: Visual output, recorded from TouchDesigner
+        - src: work/undercurrent/render-1.jpg
+          caption: Early black and white tests
+        - src: work/undercurrent/render-2.jpg
+          caption: Calm field
+        - src: work/undercurrent/render-3.jpg
+          caption: Field disturbed
+    - cols: 2
+      images:
+        - src: work/undercurrent/poster.jpg
+          caption: Exhibition poster
     - title: The system
       text:
         - An ESP32 reads the antenna and sends the numbers to TouchDesigner, which splits them into a steady hum, EMF static and a spike synth, and drives the visuals off the same signal.

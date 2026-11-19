@@ -18,7 +18,12 @@
     return '' if images.nil? || images.empty?
     out = %(<section class="work-images cols-#{cols || 2}#{' wide-first' if wide_first}#{" crop-#{crop}" if crop}">)
     images.each do |im|
-      out << '<figure>' << img.(im.src, im.caption || project.title)
+      out << '<figure>'
+      if im.video
+        out << %(<video src="/images/#{im.video}" poster="/images/#{im.src}" autoplay muted loop playsinline preload="metadata"></video>)
+      else
+        out << img.(im.src, im.caption || project.title)
+      end
       out << %(<figcaption>#{im.caption}</figcaption>) if im.caption
       out << '</figure>'
     end

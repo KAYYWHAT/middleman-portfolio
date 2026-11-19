@@ -64,9 +64,8 @@
   question: What might weather feel like to an animal that can sense electromagnetism?
   todo:
     - "Swap in high-res photos for the screenshots"
-    - "Research: 1-2 images and a line each on Waterlicht and Singularity, plus the subsea cable and marine EMF research"
+    - "Research: add 1-2 of your own research images if you want them (precedent photos aren't yours to post)"
     - "Process: early prototypes (steel wire base, fishing line tests, projection tests on line colour and thickness) and what each one taught you"
-    - "What went wrong: fill in the section below"
     - "Check your role line reads right"
   year: 2026
   tools: [touchdesigner, esp32, arduino, illustrator]
@@ -96,9 +95,10 @@
       caption: Lit up in the dark
   sections:
     - title: Research
-      todo:
-        - "Subsea cables carry 95% of the world's data. Which marine animals sense EMF and how (sharks, rays, turtles)"
-        - "Precedents: Waterlicht (Studio Roosegaarde), Singularity (Yang Song). What you took from each"
+      text:
+        - Over 95% of intercontinental data, voice and internet traffic runs through cables on the sea floor. The cables are armoured, but that doesn't stop their EMFs leaking out, and saltwater carries them further than they'd ever travel on land.
+        - "A lot of marine life is built to read those fields. Sharks, rays and skates pick up weak electric fields as prey nearby. Salmon, tuna and eels carry magnetite that works like an internal compass. Near the cables that gets thrown off: eels slow down, salmon lose their way on migration, and sharks and lobsters forage differently."
+        - Two precedents shaped where we went. Studio Roosegaarde's Waterlicht puts you inside a future flood instead of telling you about it, and we wanted that same human scale for something invisible. Yang Song's Singularity showed us fine lines could hold an image, so the material itself becomes the screen.
     - title: Building it
       text:
         - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
@@ -141,11 +141,10 @@
         - src: work/undercurrent/11.jpg
           caption: The sensor on install day
     - title: What went wrong
-      todo:
-        - "Fishing line shrank, tangled and snapped. Knots slipped, tape didn't hold, so you moved to crimped swages"
-        - "Cement bases weren't stable, the driftwood moved and tangled the lines"
-        - "On install night the sensor maxed out next to a mains junction box. Moving the antenna fixed it"
-        - "What you'd do differently next time"
+      text:
+        - The fishing line shrank, tangled and snapped, and every fix made a new problem. Knots slipped and took forever across hundreds of lines, and tape didn't hold under tension, so we moved to crimped metal swages. The cement bases weren't as stable as we expected either, so the driftwood shifted and tangled the lines even more.
+        - "On install night, with every work in the studio powered up, the sensor maxed out completely. The room was too electrically noisy, with a nearby projector the worst of it. A 10 MΩ resistor between the antenna and ground fixed it, but it still usually took two or more people to set the piece off. That was our concept playing out for real: human infrastructure drowning out a sensitive sense."
+        - Next time I'd set up clearer check-ins earlier, especially for the handover between Cooper's sensor and my mapping.
 
 - slug: ying
   title: 荧 yíng

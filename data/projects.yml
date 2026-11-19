@@ -252,6 +252,30 @@
         - Some early sketches went too far. A shrine with an ornamental roof felt like too much for the site, and a version that siphoned water up and rained it on visitors raised a real question. Do people actually want to get wet?
         - The bowl tests showed that small changes in frequency or light had effects we'd never have predicted on paper, so testing by hand mattered as much as research. The hardest part was designing for Jianghai Village without ever going there, which pushed us to think about how a site can be carried and shared.
 
+- slug: sankofa-flora
+  title: Sankofa Flora
+  collab: eejebee
+  todo:
+    - "Add your own photos from the build or the night if you have them"
+    - "Add any other WPÜ Gallery exhibitions you worked on"
+  year: 2025
+  group: spatial
+  tags: [sound, stage]
+  spec: Exhibition at WPÜ Gallery with soil, plants and sound
+  place: WPÜ Gallery, Shinjuku, Tokyo
+  role: Event management team, spatial layout of the gallery with the artist
+  cover: projects/tile-wpu-eejebee.jpg
+  video: GdCJWZ6hbZw
+  see_also: wpu
+  text:
+    - Sankofa Flora was a multisensory exhibition by sound artist eejebee at WPÜ Gallery in Shinjuku. It grew out of his residency in Morocco and takes its name from the Ghanaian idea of Sankofa, going back to move forward.
+    - Soil, moss and plants softened the gallery's concrete floor and walls, and two speakers filled the room with sound. The idea behind it is that sound can help plants grow and thrive.
+    - I was on WPÜ's event management team and worked with eejebee on the spatial layout of the gallery, working out where the soil, plants and speakers sat so the room worked as one piece.
+  cols: 1
+  images:
+    - src: projects/eejebee-01.jpg
+      caption: Photo by Patrick Carlo Bangit
+
 - slug: growing-signals
   title: Growing Signals
   question: What is the city saying when no one is listening?
@@ -506,10 +530,13 @@
   tags: [branding]
   spec: Pitch deck and posters, Room Next Door
   place: Shinjuku, Tokyo
-  cover: projects/tile-wpu.jpg
+  cover: projects/tile-wpu-eejebee.jpg
   hero: projects/Wpu_Pitch1.png
+  todo:
+    - "Write a couple of lines on what WPÜ and Room Next Door are and what you made"
   text:
     - Draft. Add a couple of lines on what WPÜ and Room Next Door are and what you made for them.
+  see_also: sankofa-flora
   crop: carousel
   images:
     - src: projects/Wpu_Pitch2.png
@@ -557,7 +584,7 @@
 - slug: zines-print
   title: Zines & Print
   tools: [illustrator, photoshop]
-  year: "2022–25"
+  year: "2022–24"
   group: photo
   tags: [branding]
   spec: Zines, posters and flyers

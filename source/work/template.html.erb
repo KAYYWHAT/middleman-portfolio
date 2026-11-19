@@ -102,6 +102,10 @@
     </section>
   <% end %>
 
+  <% if project.see_also && (other = list.find { |p| p.slug == project.see_also }) %>
+    <p class="see-also">Also at WPÜ: <a href="/work/<%= other.slug %>/"><%= other.title %> &rarr;</a></p>
+  <% end %>
+
   <nav class="work-pager">
     <a href="/work/<%= prev_p.slug %>/">&larr; <%= prev_p.title %></a>
     <a href="/work/<%= next_p.slug %>/"><%= next_p.title %> &rarr;</a>

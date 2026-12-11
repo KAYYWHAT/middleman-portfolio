@@ -89,16 +89,14 @@ helpers do
   # Projects with the same year keep their order from projects.yml.
   def projects_in_order
     order = project_groups.map(&:first)
-    data.projects.reject { |p| p.not_live && build? }.each_with_index
+    data.projects.reject { |p| p.not_live }.each_with_index
         .sort_by { |p, i| [order.index(p.group) || 99, -year_key(p), i] }
         .map(&:first)
   end
 end
 
-# not_live: true in projects.yml leaves the page out of the live build
-configure :build do
-  data.projects.each { |p| ignore "/work/#{p.slug}/index.html" if p.not_live }
-end
+# not_live: true in projects.yml hides the project everywhere (local and live)
+data.projects.each { |p| ignore "/work/#{p.slug}/index.html" if p.not_live }
 
 # The live address, used for link previews (change if the domain changes)
 config[:site_url] = 'https://cadeyrnrattur.com'

@@ -331,6 +331,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = thumbs[at];
     thumbs.forEach((b) => b.classList.toggle('is-on', b === t));
     n.textContent = at + 1;
+    const cap = box.querySelector('.viewer-cap');
+    if (cap) cap.textContent = t.dataset.caption || '';
     main.classList.add('is-loading');
     const next = new Image();
     next.onload = () => { main.src = next.src; main.classList.remove('is-loading'); };

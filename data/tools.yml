@@ -5,6 +5,7 @@
 
 touchdesigner: { name: TouchDesigner, toolkit: true }
 ableton:       { name: Ableton Live, toolkit: true }
+reaper:        { name: REAPER, toolkit: true }
 arduino:       { name: Arduino, icon: arduino.svg, toolkit: true }
 esp32:         { name: ESP32, icon: espressif.svg }
 transducers:   { name: Surface transducers }

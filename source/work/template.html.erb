@@ -18,17 +18,31 @@
     return '' if images.nil? || images.empty?
     # crop: viewer, one big image with a row of thumbnails under it.
     # Thumbnails come from images/projects/thumbs/ when they exist.
+    # crop: viewer side, big photo on the left, thumbnail grid on the right
+    if crop == 'viewer side'
+      thumb = ->(src) {
+        t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{([^/]+)$}, 'thumbs/\\1').sub(/\.\w+$/, '.jpg')
+        File.exist?(File.join('source/images', t)) ? t : src
+      }
+      out = %(<section class="viewer viewer-side"><figure class="viewer-main">#{image_tag(images.first.src, alt: project.title)}</figure><div class="viewer-side-col">)
+      out << %(<p class="viewer-count"><span class="viewer-n">1</span> / #{images.size}<span class="viewer-cap">#{h(images.first.caption.to_s)}</span></p>)
+      out << '<div class="viewer-thumbs split-grid">'
+      images.each_with_index do |im, n|
+        out << %(<button type="button" class="#{'is-on' if n.zero?}" data-full="#{image_path(im.src)}" data-caption="#{h(im.caption.to_s)}" aria-label="Photo #{n + 1}">#{image_tag(thumb.(im.src), alt: '', loading: 'lazy')}</button>)
+      end
+      return out << '</div></div></section>'
+    end
     if crop == 'viewer'
       thumb = ->(src) {
-        t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{^projects/}, 'projects/thumbs/').sub(/\.\w+$/, '.jpg')
+        t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{([^/]+)$}, 'thumbs/\\1').sub(/\.\w+$/, '.jpg')
         File.exist?(File.join('source/images', t)) ? t : src
       }
       out = %(<section class="viewer"><figure class="viewer-main">#{image_tag(images.first.src, alt: project.title)}</figure>)
       out << '<div class="viewer-under">'
-      out << %(<p class="viewer-count"><span class="viewer-n">1</span> / #{images.size}<span class="viewer-keys">&larr; &rarr;</span></p>)
+      out << %(<p class="viewer-count"><span class="viewer-n">1</span> / #{images.size}<span class="viewer-cap">#{h(images.first.caption.to_s)}</span><span class="viewer-keys">&larr; &rarr;</span></p>)
       out << '<div class="viewer-thumbs">'
       images.each_with_index do |im, n|
-        out << %(<button type="button" class="#{'is-on' if n.zero?}" data-full="#{image_path(im.src)}" aria-label="Photo #{n + 1}">#{image_tag(thumb.(im.src), alt: '', loading: 'lazy')}</button>)
+        out << %(<button type="button" class="#{'is-on' if n.zero?}" data-full="#{image_path(im.src)}" data-caption="#{h(im.caption.to_s)}" aria-label="Photo #{n + 1}">#{image_tag(thumb.(im.src), alt: '', loading: 'lazy')}</button>)
       end
       return out << '</div></div></section>'
     end
@@ -50,7 +64,7 @@
 <%# split: true, big photo on the left, title, text and a grid of thumbnails on the right %>
 <%
   thumb = ->(src) {
-    t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{^projects/}, 'projects/thumbs/').sub(/\.\w+$/, '.jpg')
+    t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{([^/]+)$}, 'thumbs/\\1').sub(/\.\w+$/, '.jpg')
     File.exist?(File.join('source/images', t)) ? t : src
   }
   ims = project.images || []
@@ -158,7 +172,8 @@
 
   <% (project.sections || []).each do |s| %>
     <% next unless s.images || s.text || s.video || s.video_file || (development? && s.todo) %>
-    <section class="work-section<%= ' no-title' unless s.title %>">
+    <%# side: true puts the images on the left and the text on the right %>
+    <section class="work-section<%= ' no-title' unless s.title %><%= ' work-section-side' if s.side %>">
       <% if s.title %><h2 class="work-section-title"><%= s.title %></h2><% end %>
       <% if development? && s.todo %>
         <aside class="todo"><ul><% s.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>

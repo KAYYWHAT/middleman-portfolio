@@ -11,7 +11,7 @@
 # sections: extra titled blocks of images, see zines-print for an example
 # home_image / home_fit: contain / home_bg / home_ink: dark / home_youtube:
 #         how it shows as the big background on the home page
-# not_live: true keeps it off the homepage and out of the live build (still on your local server)
+# not_live: true hides the project everywhere for now (delete the line to bring it back)
 # draft:  true shows a grey "image to come" tile until real images go in
 
 - slug: sonder-hangar
@@ -85,7 +85,7 @@
     - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
     - Undercurrent asks what that might look and feel like to us. Hundreds of recycled fishing lines are threaded through reclaimed driftwood, strung like the web of cables across the ocean floor. A wire antenna woven through the line reads the electric field in the room. When the room is still you hear a steady static hum. Walk up and your body bends the field, and the piece crackles, a synth comes in and the visuals speed up.
     - The projection doesn't sit flat on anything. It catches on each line and breaks up through the gaps, so the image only exists where the light hits.
-    - I led the audiovisual side, building the sound and visuals in TouchDesigner off the live sensor readings, and did the projection mapping, rigging and exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
+    - The sound and visuals run live in TouchDesigner off the sensor readings, projection mapped onto the line from a ceiling rigged projector. Cooper Spyrou built and coded the sensor, and Fila Oen sourced the driftwood.
   crop: portrait
   wide_first: false
   images:
@@ -111,7 +111,8 @@
     - title: Building it
       crop: rows fill
       text:
-        - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
+        - "The driftwood was collected along the Mornington Peninsula, and the recycled fishing line came from Tangaroa Blue. Tangaroa Blue is a local organisation we reached out to, as they turn discarded fishing line into 3D printing filament and work to tackle the ongoing pollution left behind by the fishing industry. After the exhibition, the line went back to them to complete the cycle and begin another life."
+        - "Building it brought its own problems. The line shrank, tangled and snapped as it was woven through the driftwood. Knots and tape both gave way, and through iteration crimped metal swages proved to be the answer, both functional and aesthetically right for the piece."
       cols: 3
       images:
         - src: work/undercurrent/build-team.jpg
@@ -126,7 +127,8 @@
           caption: First light in the studio
     - title: Visuals
       text:
-        - The visuals were built live in TouchDesigner off the sensor feed. Calm readings sit in slow, layered textures, and a spike from someone walking up breaks them into fast horizontal glitches.
+        - "The antenna reads the electromagnetic field in the room, and an Arduino sketch running on the ESP32 streams those readings into TouchDesigner in real time. TouchDesigner maps the numbers straight onto the visuals. When the field is calm, the projection settles into slow, layered textures. When someone walks up, their body shifts the field, the readings spike, and the image breaks into fast horizontal glitches before easing back down."
+        - "The iterations below show how the visuals got simpler over time. Dense, detailed textures looked good on a screen but turned to noise across hundreds of thin fishing lines. Bold shapes with strong contrast read far better on the structure, so the final version keeps things simple and lets the line do the rest."
       cols: 3
       wide_first: true
       images:
@@ -144,55 +146,34 @@
           caption: Iteration 3, horizontal glitches
     - title: Poster
       text:
-        - "The poster started from a map of the undersea internet cables that run across the sea floor, and how closely they echo the fishing lines strung through our piece. I layered that map with the final projection visuals, bringing the cables, the line and the light together into one design."
+        - "The poster starts from a map of the undersea internet cables that run across the sea floor, and how closely they echo the fishing lines strung through our piece. Layering that map with the final projection visuals brings the cables, the line and the light together into one design."
       cols: 2
       images:
         - src: work/undercurrent/poster-hd.jpg
           caption: Exhibition poster
-    - title: The system
-      crop: rows fill
-      text:
-        - An ESP32 reads the antenna and sends the numbers to TouchDesigner, which splits them into a steady hum, EMF static and a spike synth, and drives the visuals off the same signal.
-      cols: 3
-      images:
-        - src: work/undercurrent/09.jpg
-          caption: Visual output
-        - src: work/undercurrent/10.jpg
-          caption: TouchDesigner, EMF static and crackle
-        - src: work/undercurrent/11.jpg
-          caption: The sensor on install day
     - title: What went wrong
       text:
         - The fishing line shrank, tangled and snapped, and every fix made a new problem. Knots slipped and took forever across hundreds of lines, and tape didn't hold under tension, so we moved to crimped metal swages. The cement bases weren't as stable as we expected either, so the driftwood shifted and tangled the lines even more.
-        - "On install night, with every work in the studio powered up, the sensor maxed out completely. The room was too electrically noisy, with a nearby projector the worst of it. A 10 MΩ resistor between the antenna and ground fixed it, but it still usually took two or more people to set the piece off. That was our concept playing out for real: human infrastructure drowning out a sensitive sense."
-        - Next time I'd set up clearer check-ins earlier, especially for the handover between Cooper's sensor and my mapping.
+        - "On install night, with every work in the gallery powered up, the sensor maxed out completely. The readings coming off the antenna were far outside the range the TouchDesigner patch had been designed for. The room had become far too electrically noisy, with a nearby projector the worst of it. The fast solution was a 10 MΩ resistor between the antenna and ground. It still usually took two or more people to set the piece off, but that made for far better conversation between people experiencing it together. It was the concept playing out in real time: human infrastructure drowning out a sensitive sense."
+        - The lesson for next time: clearer check-ins, earlier, especially at the handover between the sensor and the projection mapping.
 
 - slug: ying
   title: 荧 yíng
   collab: SAFA
   note: 2nd place
   question: What does water sound like, and can we see it?
-  todo:
-    - "Fix the renders"
-    - "Fix the dimensions on the drawings"
   year: 2026
   tools: [rhino, grasshopper, blender, transducers]
   group: spatial
   tags: [light, sound]
   spec: Timber structure with a clear acrylic bowl of water overhead, six surface transducers, hydrophone recordings made visible as light
-  system:
-    - "Hydrophone recordings"
-    - "Amplifier"
-    - "6 surface transducers"
-    - "Water in the bowl"
-    - "Moving light below"
   place: "Modern Fields 5.0, Jianghai Village, China (proposal), from Merri Creek, Melbourne"
   awards:
     - "Second place, Modern Fields 5.0"
   with: River Arumets, Philip Wen, Freya Yang
   cover: work/ying/cover-touch-3.jpg
-  home_image: work/ying/hero.jpg
-  hero: work/ying/hero.jpg
+  home_image: work/ying/hero-v2.jpg
+  hero: work/ying/hero-v2.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
     - Modern Fields 5.0 is a site-specific public space competition run by RMIT's School of Art and School of Design with the Shanghai Academy of Fine Arts (SAFA). 荧 yíng took second place.
@@ -200,23 +181,20 @@
     - We started at Merri Creek, watching light move through the water, then tested it small. A transducer under an acrylic bowl showed higher frequencies make fine, tight ripples and lower ones make bigger, clearer waves, and the pattern under the bowl changes with the direction of the light.
   cols: 2
   images:
-    - src: work/ying/render-aerial.jpg
+    - src: work/ying/render-eye-v4.jpg
       caption: Concept render, golden hour
-    - src: work/ying/render-sunset.jpg
-    - src: work/ying/render-night.jpg
-      caption: Lit at night
     - src: work/ying/render-touch.jpg
       caption: Light through the water
     - src: work/ying/render-hand.jpg
   sections:
     - title: Research
       text:
-        - We started by sitting quietly by the creek, sketching and listening before drawing any conclusions. We talked to the crews spraying invasive species, which showed how much human care keeps the creek going. Then we lowered a hydrophone in. Under a quiet-looking stretch of water we heard animals moving and the pull of the current, and that became the starting point.
-        - "Two precedents shaped it. Lachlan Turczan's Mirror Speak uses surface transducers to turn sound into moving light on water, and Boris Acket's Sunbeam Captured recreates a sunbeam crossing water. Both make water something you feel with your whole body."
+        - "Sitting quietly by the creek, sketching and listening before drawing any conclusions, led to a better understanding of the site from an anthropological perspective. Talking with local council crews spraying invasive species added a more informed view, and showed how much human care keeps the creek going. Lastly, a hydrophone lowered into the creek uncovered the life below the surface. Under a quiet-looking stretch of water came the sound of animals moving and the pull of the current, and that became the starting point for the project."
+        - "Two precedents shaped it. Lachlan Turczan's Mirror Speak uses surface transducers to turn sound into moving light on water, and Boris Acket's Sunbeam Captured recreates a sunbeam crossing water. Both make water something you feel with your whole body. Recreating that in a way different cultures could share turned the piece into a device for connecting people, sparking conversation about our relationship with rivers and water as a whole."
     - title: Merri Creek
       text:
-        - "Merri Creek was our site for the Fieldwork course, around Dights Falls where the Merri Merri meets the Birrarung. None of us had ever been to Jianghai Village, so we couldn't design from first-hand experience of the place the work was for. Merri Creek gave us somewhere we could actually stand, listen and record."
-        - "It turned out to be the right stand-in. Both are places shaped by water and by the people who look after it, so instead of guessing at a site we'd never seen, we let the creek do the talking. Its sound and light became the material we carried across to China."
+        - "Merri Creek, around Dights Falls where the Merri Merri meets the Birrarung, was the Fieldwork site. None of us had ever been to Jianghai Village in China, so we couldn't design from first-hand experience of the place the work was intended for. Merri Creek gave us somewhere to actually stand, listen and record, in an environment similar to Jianghai Village."
+        - "Both are places shaped by water and by the people who look after it. Instead of guessing at a site we'd never seen, we let the creek do the talking. Its sound and light became the material we carried across to China, along with the relationships people have with the water and the history scattered around the place."
       cols: 3
       images:
         - src: work/ying/04.jpg
@@ -243,7 +221,7 @@
           caption: Transducer under an acrylic bowl
         - src: work/ying/test-bowl-2c.jpg
           caption: Sound you can see
-        - src: work/ying/drawing-white.jpg
+        - src: work/ying/drawing-v2.jpg
           caption: Structure, 2.5m base, 2.3m high
     - title: Structure
       text:
@@ -256,17 +234,6 @@
         - src: work/ying/study-4.jpg
         - src: work/ying/study-5.jpg
         - src: work/ying/study-6.jpg
-    - cols: 4
-      crop: rows fill
-      images:
-        - src: work/ying/exploded.jpg
-          caption: Final form, exploded
-        - src: work/ying/cad-elevation.jpg
-          caption: Elevation
-        - src: work/ying/cad-plan.jpg
-          caption: Plan
-        - src: work/ying/cad-plan-pads.jpg
-          caption: Transducer positions under the bowl
     - title: What went wrong
       text:
         - Some early sketches went too far. A shrine with an ornamental roof felt like too much for the site, and a version that siphoned water up and rained it on visitors raised a real question. Do people actually want to get wet?
@@ -276,48 +243,56 @@
   title: Growing Signals
   question: What is the city saying when no one is listening?
   year: 2026
-  tools: [ableton, fusion, transducers]
+  tools: [reaper, fusion, transducers]
   group: spatial
   tags: [sound, data]
   spec: Timber, plaster, PVC, steel and e-waste, four surface transducers, field recordings from four microphones
-  system:
-    - "Field mic, contact mic, EMF recorder, hydrophone"
-    - "Layered composition"
-    - "4 surface transducers"
-    - "Timber, plaster, steel and pipe"
   place: Davisons Place, Melbourne
   with: Guyon Crousen, Yvonne Sung
   awards:
-    - Experimental Award
+    - RMIT MDIT Experimental Award
     - Dean's Honourable Mention
   cover: work/growing-signals/cover.jpg
   hover_video: work/growing-signals/hover.mp4
   side: true
   text:
-    - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.
-    - We recorded the lane with four microphones, a field mic, a contact mic, an EMF recorder and a hydrophone, and layered the recordings into one composition that moves between the electromagnetic and the organic.
-    - The object doesn't represent the lane, it carries it. Four surface transducers are bonded to the timber, plaster, steel and pipe, so the whole structure is the speaker. The wood vibrates differently to the steel, and the pipes carry sound through the body of the piece. Found objects from the site are built into the surface, like e-waste from a smashed computer, a steel vent and PVC pipe.
+    - "Davisons Place is a quiet residential lane in Melbourne's CBD. At surface level there's nothing too special about it, like most other laneways in the city. Listen closer with the right audio tools, though, and under that quiet ambience there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes."
+    - "The project began by recording the lane with four microphones, a field mic, a contact mic, an EMF recorder and a hydrophone, then layering the recordings into one composition that moves between the electromagnetic and the organic."
+    - The object doesn't represent the lane, it carries it. Four surface transducers are bonded to the timber, plaster, steel and pipe, so the whole structure is the speaker. Because each one is adhered to a different material, each gives a different output: the wood vibrates differently to the steel, and the pipes carry sound through the body of the piece. Every transducer had to be tuned to its own material in REAPER for the composition to come through clearly. Found objects from the site are built into the surface, like e-waste from a smashed computer, a steel vent and PVC pipe.
   sections:
+    - title: The object
+      crop: viewer side
+      images:
+        - src: work/growing-signals/obj-01-lane.jpg
+          caption: Installed in Davisons Place
+        - src: work/growing-signals/obj-02-planting.jpg
+          caption: Through the planting
+        - src: work/growing-signals/obj-03-pipe.jpg
+          caption: Plaster, pipe and e-waste
+        - src: work/growing-signals/obj-04-end.jpg
+          caption: Perforated end panel
+        - src: work/growing-signals/obj-05-vent.jpg
+          caption: Steel vent and PVC pipes
+        - src: work/growing-signals/obj-06-above.jpg
+          caption: From above, plants growing through
     - title: The composition
       text:
-        - The film puts the lane and the composition together. Turn the sound up, it was made to be heard through the object.
+        - "The film tells the story of a resident of Davisons Place. The site becomes a dream conjuror: as the resident drifts off to sleep, their dreams unfold through artefacts found on site, where nature and technology coexist in the strange duality of modern day to day life."
+        - Turn the sound up, it was made to be heard through the object.
       video_file: work/growing-signals/film.mp4
       video_poster: work/growing-signals/film.jpg
-      cols: 1
+      crop: rows fill
       images:
         - src: work/growing-signals/11.jpg
-          caption: Layering the recordings
-    - title: Research
-    - title: Listening to the site
-      cols: 2
-      images:
+          caption: Layering the recordings in REAPER
         - src: work/growing-signals/05.jpg
           caption: Davisons Place
         - src: work/growing-signals/06.jpg
           caption: Rubbings and field notes
+    - title: Research
     - title: Building it
       text:
-        - The first finger-joint prototype couldn't take the heavier wood, so we moved to butt joins, a nail gun and PVC glue. Plaster on the outside picked up the textures of the lane.
+        - "A low fidelity prototype worked out how the box would go together. The first idea, a finger joint, couldn't take the heavier wood, so through iteration the build moved to butt joins, a nail gun and PVC glue. The final touches were plaster on the outside and nature collected from the lane, set into the object to bring out the lane's natural beauty and make it a near perfect representation of the site."
       cols: 2
       images:
         - src: work/growing-signals/07.jpg
@@ -328,45 +303,33 @@
           caption: Plastered
         - src: work/growing-signals/10.jpg
           caption: Wiring the transducers
-    - title: The object
-      cols: 3
-      wide_first: true
-      crop: tall
+    - title: On show
+      cols: 2
+      crop: portrait
+      wide_first: false
       images:
-        - src: work/growing-signals/photo-side.jpg
-          caption: The finished object
-        - src: work/growing-signals/photo-back.jpg
-          caption: Back, mesh and motor housing
-        - src: work/growing-signals/photo-surface.jpg
-          caption: Plaster, steel plate and pipe
-        - src: work/growing-signals/photo-board.jpg
-          caption: Printer board from the lane, set into the plaster
-        - src: work/growing-signals/photo-inside.jpg
-          caption: Inside, amp, wiring and transducers
-        - src: work/growing-signals/photo-motor.jpg
-          caption: Motor, roots and wiring
-        - src: work/growing-signals/photo-floor.jpg
-          caption: The floor, bark, moss and parts
+        - src: work/growing-signals/obj-walkaround.jpg
+          video: work/growing-signals/obj-walkaround.mp4
+          caption: Walking around the piece at RMIT
+        - src: work/growing-signals/obj-08-show.jpg
+          caption: On show at RMIT
     - title: What went wrong
+    - title: Exhibition board
+      cols: 2
+      images:
+        - src: work/growing-signals/obj-09-board.jpg
+          caption: Growing Signals exhibition board
 
 - slug: urban-pulse
   title: Urban Pulse
   question: Can you feel like you are moving through space while staying completely still?
-  todo:
-    - "Swap in high-res photos (the visuals video is up top now; a phone video of the demo in the room would be great too)"
-    - "Add the group (With) and your role"
-    - "Fill in Research and What went wrong below"
   year: 2026
-  tools: [touchdesigner]
+  tools: [touchdesigner, reaper]
   group: spatial
   tags: [light, sound, projection]
-  spec: Live audio-reactive GLSL visuals, three projectors in a V, quadraphonic sound
+  spec: Live audio reactive GLSL visuals in TouchDesigner, a quadraphonic composition from arcade field recordings, three projectors in a V
   live: underpass
-  system:
-    - "Arcade recordings"
-    - "TouchDesigner, bass / highs / vocals"
-    - "3 projectors in a V + 4 speakers"
-  place: SIAL Sound Studio, RMIT. Proposal for Campbell Arcade, Melbourne
+  place: SIAL Sound Studio, RMIT (Designing for the Senses, ARCH3346). Proposal for Campbell Arcade, Melbourne
   cover: work/urban-pulse/cover.jpg
   hover_video: work/urban-pulse/hover.mp4
   home_image: work/urban-pulse/home.jpg
@@ -376,40 +339,70 @@
     - Urban Pulse hits peripheral vision, directional sound and rhythm all at once, until the body stops telling the difference between real movement and designed movement.
     - Campbell Arcade, under Flinders Street Station, was built in the 1950s to move Olympic crowds underground. It was designed around flow, and it still has a pulse. Footsteps over five different floors, trains rumbling underneath, Myki readers firing, and a crowd wave every couple of minutes.
     - The demo in RMIT's SIAL Sound Studio puts you on the floor between three screens in a V, with four speakers around you. The front screen is a wireframe tunnel rushing toward a glowing vanishing point. A composition built from arcade recordings drives it live in TouchDesigner. Bass sets the tunnel speed, highs light up the lines and the vocal range triggers a shimmer.
-    - The full proposal is a permanent piece inside the arcade, nine screens in the display windows driven only by live microphones. No soundtrack. The arcade makes the sound and the installation makes it visible.
+    - The visuals are a custom GLSL shader written from scratch in TouchDesigner, running in real time at 60 frames per second. The audio is split into three frequency bands and fed straight into the shader, with a feedback trail behind the lines that deepens the sense of speed.
+  cols: 2
   images:
-    - src: work/urban-pulse/02.jpg
-      caption: Inside the V
-    - src: work/urban-pulse/03.jpg
-      caption: The participant's position
-    - src: work/urban-pulse/04.jpg
-      caption: Screens and speakers in the studio
+    - src: work/urban-pulse/studio.jpg
+      caption: The demo in the SIAL Sound Studio
   sections:
-    - title: Research
-      todo:
-        - "Campbell Arcade site analysis: the five floor materials, the 2 minute crowd wave, Myki tones and train rumble"
-        - "Precedents for multi-sensory motion and why peripheral vision became the key"
-    - title: Visuals
-      cols: 3
+    - title: Campbell Arcade
+      text:
+        - "Campbell Arcade sits beneath Flinders Street Station, where Melbourne's oldest and newest infrastructure meet. Built in the 1950s to move Olympic crowds safely underground, it was designed from the start around one thing: flow. The arcade is now heritage listed, with its salmon pink tiles, low ceilings and fluorescent lighting frozen in time, yet it connects straight into the new Metro Tunnel."
+        - "What drew the project here was the arcade's behaviour, not its look. Tens of thousands of bodies move through one corridor in a repeated daily rhythm, and that rhythm has never left."
+      side: true
+      cols: 1
       images:
-        - src: work/urban-pulse/05.jpg
-          caption: Tunnel at rest
-        - src: work/urban-pulse/06.jpg
-          caption: Tunnel peaking
-        - src: work/urban-pulse/07.jpg
-          caption: TouchDesigner network
-    - title: Site
+        - src: work/urban-pulse/r/arcade-1950s.jpg
+          caption: "Campbell Arcade in the 1950s. Image: Heritage Victoria, heritage.vic.gov.au"
+    - title: Listening to the arcade
+      text:
+        - "The acoustic character of the arcade shifts as you move through it. The entrance stairwell is narrow and compressive, sound arriving dry and direct. Underground the corridor opens out, and tiled walls, glass, metal ceilings and granite columns layer sound on top of itself. Conversations become texture, footsteps become rhythm."
+        - "Recording with a spatially aware field microphone revealed the floor itself as a set of instruments. Old and new asphalt, a metal strip, tactile tiles and an iron manhole cover each sit in their own frequency band. The metal strip became the high shimmer and the manhole cover fed the bass like a tunnel."
+        - "Every two minutes a crowd passes through for about thirty seconds, then the arcade goes quiet again. That two minute commuter pulse, built into the space since the 1950s, became the structural rhythm of the composition."
+      crop: rows fill
+      images:
+        - src: work/urban-pulse/r/recorder.jpg
+          caption: Field recording in the arcade
+        - src: work/urban-pulse/r/arcade-today.jpg
+          caption: The corridor between crowds
+    - cols: 1
+      images:
+        - src: work/urban-pulse/r/acoustic-map-line.jpg
+          caption: Acoustic zones across the arcade, reverb, bass and footsteps
+    - title: The proposal
+      text:
+        - "The full proposal is a permanent installation inside Campbell Arcade, built into the space as it already exists. Eight screens sit in the original display windows, four on each side, with a ninth on the back wall carrying the full tunnel. Microphones capture the arcade live and feed TouchDesigner directly. Nothing is pre-composed or pre-rendered."
+        - "The sound is split into three bands. Bass from trains and structural rumble drives the tunnel speed and the central glow. Mids from footsteps and crowd murmur set the energy of the field. Highs from Myki tones and the tiled reverb light up the red lines and shimmer. When a shockwave fires on the back wall it ripples down each window in turn, so the nine screens read as one tunnel."
+        - "The arcade provides the soundtrack. The installation makes it visible."
+      cols: 1
+      images:
+        - src: work/urban-pulse/r/proposal-render-line.jpg
+          caption: Proposal render, Campbell Arcade looking toward Degraves St
+    - title: Sound
+      text:
+        - "The demonstration used the SIAL Sound Lab's four speaker setup to move sound around the room rather than simply play it back. The composition, built in REAPER from the arcade recordings, follows the journey through the space: dry and compressed in the stairwell, direct as the corridor begins, then opening out with reverb and accumulating bass by platform level."
+        - "Low frequencies formed the foundation, mids built context and texture, and highs sat on the surface. Bass was anchored to the front speakers, aligned with the visual vanishing point, so the pressure of the low end reinforced the sense of something approaching."
+      crop: rows fill
+      images:
+        - src: work/urban-pulse/r/sial-lab.jpg
+          caption: SIAL Sound Lab
+        - src: work/urban-pulse/r/daw.jpg
+          caption: The quadraphonic composition
+    - cols: 1
+      images:
+        - src: work/urban-pulse/r/speaker-layout-line.jpg
+          caption: Four channel spatial layout
+    - title: Outcome
+      text:
+        - "The demonstration worked best for one person at a time, seated in the centre with the audio moving around them and the tunnel rushing forward. The spatial audio landed especially well, it felt like sound was rushing past."
+        - "The biggest limit was peripheral vision. To fully sell the tunnel the visual field needs to wrap around with no gaps, and blocking out more of the room would have made the immersion much stronger. Angling the projectors onto the side panels also took a lot of adjusting, and slightly off geometry broke the illusion at the edges. The foundation is solid, it needs scale, a proper enclosure and more time."
       cols: 2
+      wide_first: false
       images:
-        - src: work/urban-pulse/08.jpg
-          caption: SIAL Sound Studio
-        - src: work/urban-pulse/09.jpg
-          caption: Campbell Arcade
-    - title: What went wrong
-      todo:
-        - "What didn't work in the first demo and how you changed the visuals or the speaker setup"
-        - "What you'd push further in the permanent arcade version"
-
+        - src: work/urban-pulse/03.jpg
+          caption: The participant's position
+        - src: work/urban-pulse/04.jpg
+          caption: Screens and speakers in the studio
 - slug: plans-tonight
   title: Plans Tonight
   tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator, photoshop, premiere]
@@ -532,11 +525,11 @@
   tags: [branding]
   spec: Pitch deck and posters, Room Next Door
   place: Shinjuku, Tokyo
+  role: Event management, exhibition layout, pitch deck and flyers for Room Next Door
   cover: projects/tile-wpu-rnd-logo-c.jpg
   hero: false
   text:
     - "WPÜ is a hotel in Shinjuku that runs as a community hub for artists from around the world, built around three things. Room 303 Radio, a community station broadcasting live DJ sets and shows from inside the hotel. The gallery, with a rotating programme of exhibitions open to anyone. And WPÜ AIR, an artist in residence program where artists live and make work in the building, then show it in the gallery and rooms."
-    - "I was part of the event management team, working with artists on their exhibition layouts, and designed the pitch deck and flyers for Room Next Door."
   crop: viewer
   images:
     - src: projects/Wpu_Pitch1-web.jpg
@@ -565,7 +558,7 @@
         - src: projects/Poster_4-min-web.jpg
     - title: In the gallery, Sankofa Flora × eejebee
       text:
-        - I was also on WPÜ's event management team, helping artists set up their exhibitions in the gallery. For Sankofa Flora, a show of soil, plants and sound by eejebee, I worked with him on the spatial layout of the room.
+        - Sankofa Flora is a show of soil, plants and sound by eejebee. The spatial layout of the room came together in close collaboration with the artist.
       video: GdCJWZ6hbZw
       cols: 1
       images:
@@ -585,8 +578,8 @@
   home_image: work/alterphorm/poster.jpg
   video: Ab6wLRUVB2s
   text:
-    - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.
-    - The people who've spent hours living like this share an understanding of each other. Those creative habits are how we build our own character and end up at our ALTERPHORM of thinking, for better or worse.
+    - "ALTERPHORM grew out of the subcultures that shape adolescents growing up in Melbourne, Australia. These subcultures carry a kind of natural selection: people either commit to the lifestyle or drift back to a more mundane path. It might be digging through second hand clothes to build your own style, trying the same trick at the skatepark until your body gives out, chasing the perfect shot on a film camera without wasting a frame, or going out with friends to some gritty unlisted event in the middle of nowhere."
+    - "The people who've spent hours living these experiences share an understanding of each other. Those creative habits are how we build our own character and end up at our ALTERPHORM of thinking, for better or worse."
   cols: 1
   images:
     - src: projects/AP_LogoLabel.png
@@ -609,7 +602,7 @@
   sections:
     - title: Tokyo Circus 2022, mock zine
       text:
-        - "During my first year in Japan, I regularly travelled to Tokyo to attend ENSITE, a techno party run by close friends, where I photographed the events. This zine documents those nights and my experience of a music culture that is both remarkably large and deeply underground, an experience that shaped how I see underground culture."
+        - "Tokyo Circus documents ENSITE, a techno party in Tokyo run by close friends, photographed across Cadeyrn's first year in Japan. The zine captures a music culture that is both remarkably large and deeply underground, and the nights that shaped a lasting view of underground culture."
       cols: 2
       images:
         - src: projects/2Bookmockup-min-web.jpg
@@ -651,9 +644,9 @@
   split: true
   spec: Film and digital, festivals and club nights
   text:
-    - "Starting out shooting portraits allowed me to meet artists from all over the world in Japan, considering how much of a creative community hub Tokyo is. This opened up more doors, and before long I was shooting festivals like Beyond The Valley, Pitch Music & Arts and Let Them Eat Cake thanks to all these creative friends."
-    - "Living this lifestyle changed my perspective and philosophy about people. I learned about so many mediums of art and ways of living from people all over the world, and I'd end up introducing people to each other. This turned into some really great collabs where I felt like the glue between the collaborating artists."
-    - "Since then, I've stepped back from behind the camera to make my own work. Being around these types of artists has changed how I think about what being an artist actually means, and that's what I'm taking into it."
+    - "Cadeyrn started out shooting portraits in Japan, and Tokyo's creative community led to meeting artists from all over the world. Those friendships opened more doors, and before long came festivals like Beyond The Valley, Pitch Music & Arts and Let Them Eat Cake."
+    - "That lifestyle shaped a whole philosophy about people. Meeting artists working across so many mediums and ways of life, Cadeyrn would often end up introducing them to each other, and became the glue in some really great collaborations."
+    - "Since then, Cadeyrn has stepped back from behind the camera to make original work, carrying forward everything those artists showed about what being an artist actually means."
   images:
     - src: "projects/@_@-29-web.jpg"
     - src: "projects/@_@-43-web.jpg"

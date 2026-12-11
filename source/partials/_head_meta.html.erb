@@ -1,0 +1,16 @@
+<%# tab icon, home screen icon and link previews %>
+<% page_title = defined?(title) && title ? title : 'Cadeyrn Rattur' %>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cadeyrn Rattur">
+<meta property="og:title" content="<%= page_title %>">
+<meta property="og:description" content="Spatial, sound and light installation. Melbourne and Tokyo.">
+<meta property="og:url" content="<%= config[:site_url] %><%= current_page.url %>">
+<meta property="og:image" content="<%= config[:site_url] %>/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">

@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
     <%= stylesheet_link_tag "gallery" %>
+    <%= partial 'partials/head_meta', locals: { title: t ? "#{t} | Cadeyrn Rattur" : "Cadeyrn Rattur" } %>
     <%# remember if the side index was hidden, before the page draws (no flash) %>
     <script>try { if (localStorage.getItem('side') === 'closed') document.documentElement.classList.add('side-closed'); } catch (e) {}</script>
   </head>

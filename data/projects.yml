@@ -9,9 +9,13 @@
 # video:  YouTube id, replaces the top image
 # cols:   images per row (1-4), wide_first: false stops the first image going full width
 # sections: extra titled blocks of images, see zines-print for an example
+# home_image / home_fit: contain / home_bg / home_ink: dark / home_youtube:
+#         how it shows as the big background on the home page
+# not_live: true keeps it off the homepage and out of the live build (still on your local server)
 # draft:  true shows a grey "image to come" tile until real images go in
 
 - slug: sonder-hangar
+  not_live: true
   title: Sonder Festival
   question: How might we give the Hangar more depth and expression through materiality?
   todo:
@@ -62,39 +66,31 @@
 - slug: undercurrent
   title: Undercurrent
   question: What might weather feel like to an animal that can sense electromagnetism?
-  todo:
-    - "Research: add 1-2 of your own research images if you want them (precedent photos aren't yours to post)"
-    - "Process: early prototypes (steel wire base, fishing line tests, projection tests on line colour and thickness) and what each one taught you"
-    - "Check your role line reads right"
   year: 2026
   tools: [touchdesigner, esp32, arduino, illustrator]
   group: spatial
   tags: [light, sound, projection, data]
   spec: Live EMF sensing, reactive sound and visuals, projection on recycled fishing line and reclaimed driftwood
   live: kp
-  system:
-    - "Wire antenna in the line"
-    - "ESP32"
-    - "TouchDesigner"
-    - "Projector + speaker"
   place: "NOW: System Reset!, RMIT Building 50, Melbourne"
   with: Cooper Spyrou, Fila Oen
   role: Audiovisual system, projection mapping, rigging, exhibition poster
   awards:
     - Dean's Honourable Mention
   cover: work/undercurrent/cover.jpg
-  hover_video: work/undercurrent/hover.mp4
+  hover_video: work/undercurrent/hover-hd.mp4
+  home_image: work/undercurrent/home.jpg
   side: true
   text:
     - Over 95% of the world's data moves through subsea cables, and those cables leak electromagnetic fields into the ocean. A lot of marine life navigates, hunts and migrates by sensing those fields. For them, weather isn't wind or rain. It's a shifting field of electromagnetic forces, and we're quietly changing it.
     - Undercurrent asks what that might look and feel like to us. Hundreds of recycled fishing lines are threaded through reclaimed driftwood, strung like the web of cables across the ocean floor. A wire antenna woven through the line reads the electric field in the room. When the room is still you hear a steady static hum. Walk up and your body bends the field, and the piece crackles, a synth comes in and the visuals speed up.
     - The projection doesn't sit flat on anything. It catches on each line and breaks up through the gaps, so the image only exists where the light hits.
     - I led the audiovisual side, building the sound and visuals in TouchDesigner off the live sensor readings, and did the projection mapping, rigging and exhibition poster. Cooper built and coded the sensor, and Fila sourced the driftwood.
+  crop: portrait
+  wide_first: false
   images:
-    - src: work/undercurrent/night-wide.jpg
-      caption: "Opening night at NOW: System Reset!"
-    - src: work/undercurrent/live.jpg
-      video: work/undercurrent/live.mp4
+    - src: work/undercurrent/home.jpg
+      video: work/undercurrent/hover-hd.mp4
       caption: The projection moving across the line
     - src: work/undercurrent/night-lit.jpg
       caption: Projection catching on the line
@@ -113,6 +109,7 @@
         - "A lot of marine life is built to read those fields. Sharks, rays and skates pick up weak electric fields as prey nearby. Salmon, tuna and eels carry magnetite that works like an internal compass. Near the cables that gets thrown off: eels slow down, salmon lose their way on migration, and sharks and lobsters forage differently."
         - Two precedents shaped where we went. Studio Roosegaarde's Waterlicht puts you inside a future flood instead of telling you about it, and we wanted that same human scale for something invisible. Yang Song's Singularity showed us fine lines could hold an image, so the material itself becomes the screen.
     - title: Building it
+      crop: rows fill
       text:
         - The driftwood was collected along the Mornington Peninsula, and the line is recycled from Tangaroa Blue, who turn discarded fishing line into 3D printing filament. It all goes back to them after the show. The line shrank, tangled and snapped, so knots and tape gave way to crimped metal swages.
       cols: 3
@@ -127,26 +124,33 @@
           caption: Rigging the projector from the ceiling
         - src: work/undercurrent/build-first-light.jpg
           caption: First light in the studio
-    - title: Visuals and poster
+    - title: Visuals
       text:
-        - The visuals were built live in TouchDesigner off the sensor feed. Calm readings sit in slow, layered textures, and a spike from someone walking up breaks them into fast horizontal glitches. I designed the exhibition poster from the same visual language.
+        - The visuals were built live in TouchDesigner off the sensor feed. Calm readings sit in slow, layered textures, and a spike from someone walking up breaks them into fast horizontal glitches.
       cols: 3
       wide_first: true
       images:
-        - src: work/undercurrent/loop.jpg
-          video: work/undercurrent/loop.mp4
-          caption: Visual output, recorded from TouchDesigner
-        - src: work/undercurrent/render-1.jpg
-          caption: Early black and white tests
-        - src: work/undercurrent/render-2.jpg
-          caption: Calm field
-        - src: work/undercurrent/render-3.jpg
-          caption: Field disturbed
-    - cols: 2
+        - src: work/undercurrent/td-final.jpg
+          video: work/undercurrent/td-final.mp4
+          caption: Final visuals, recorded from TouchDesigner
+        - src: work/undercurrent/td-iter-1.jpg
+          video: work/undercurrent/td-iter-1.mp4
+          caption: Iteration 1, black and white tests
+        - src: work/undercurrent/td-iter-2.jpg
+          video: work/undercurrent/td-iter-2.mp4
+          caption: Iteration 2, a calm field breaking apart
+        - src: work/undercurrent/td-iter-3.jpg
+          video: work/undercurrent/td-iter-3.mp4
+          caption: Iteration 3, horizontal glitches
+    - title: Poster
+      text:
+        - "The poster started from a map of the undersea internet cables that run across the sea floor, and how closely they echo the fishing lines strung through our piece. I layered that map with the final projection visuals, bringing the cables, the line and the light together into one design."
+      cols: 2
       images:
         - src: work/undercurrent/poster-hd.jpg
           caption: Exhibition poster
     - title: The system
+      crop: rows fill
       text:
         - An ESP32 reads the antenna and sends the numbers to TouchDesigner, which splits them into a steady hum, EMF static and a spike synth, and drives the visuals off the same signal.
       cols: 3
@@ -169,7 +173,6 @@
   note: 2nd place
   question: What does water sound like, and can we see it?
   todo:
-    - "Add your role in the group (role: ...)"
     - "Fix the renders"
     - "Fix the dimensions on the drawings"
   year: 2026
@@ -188,6 +191,7 @@
     - "Second place, Modern Fields 5.0"
   with: River Arumets, Philip Wen, Freya Yang
   cover: work/ying/cover-touch-3.jpg
+  home_image: work/ying/hero.jpg
   hero: work/ying/hero.jpg
   text:
     - 荧 (yíng) means a faint, flickering glow. The piece brings the underwater sound of Merri Creek and Birrarung to Modern Fields in Jianghai Village, China, a place none of us had been. Water and sound can travel, so we used them to carry one place to another.
@@ -210,6 +214,9 @@
         - We started by sitting quietly by the creek, sketching and listening before drawing any conclusions. We talked to the crews spraying invasive species, which showed how much human care keeps the creek going. Then we lowered a hydrophone in. Under a quiet-looking stretch of water we heard animals moving and the pull of the current, and that became the starting point.
         - "Two precedents shaped it. Lachlan Turczan's Mirror Speak uses surface transducers to turn sound into moving light on water, and Boris Acket's Sunbeam Captured recreates a sunbeam crossing water. Both make water something you feel with your whole body."
     - title: Merri Creek
+      text:
+        - "Merri Creek was our site for the Fieldwork course, around Dights Falls where the Merri Merri meets the Birrarung. None of us had ever been to Jianghai Village, so we couldn't design from first-hand experience of the place the work was for. Merri Creek gave us somewhere we could actually stand, listen and record."
+        - "It turned out to be the right stand-in. Both are places shaped by water and by the people who look after it, so instead of guessing at a site we'd never seen, we let the creek do the talking. Its sound and light became the material we carried across to China."
       cols: 3
       images:
         - src: work/ying/04.jpg
@@ -268,11 +275,6 @@
 - slug: growing-signals
   title: Growing Signals
   question: What is the city saying when no one is listening?
-  todo:
-    - "Swap in high-res photos for the screenshots"
-    - "Add the group (With) and your role"
-    - "Check the sound software: DRC says Audacity (and Reaper in references), tools say Ableton"
-    - "Fill in Research and What went wrong below"
   year: 2026
   tools: [ableton, fusion, transducers]
   group: spatial
@@ -284,30 +286,28 @@
     - "4 surface transducers"
     - "Timber, plaster, steel and pipe"
   place: Davisons Place, Melbourne
+  with: Guyon Crousen, Yvonne Sung
   awards:
     - Experimental Award
     - Dean's Honourable Mention
   cover: work/growing-signals/cover.jpg
+  hover_video: work/growing-signals/hover.mp4
   side: true
   text:
     - Davisons Place is a quiet residential lane in Melbourne's CBD. It looks like nothing. But under that quiet there's electromagnetic interference bleeding off card readers and power lines, vibration running through the walls and plants, and water moving through the pipes.
     - We recorded the lane with four microphones, a field mic, a contact mic, an EMF recorder and a hydrophone, and layered the recordings into one composition that moves between the electromagnetic and the organic.
     - The object doesn't represent the lane, it carries it. Four surface transducers are bonded to the timber, plaster, steel and pipe, so the whole structure is the speaker. The wood vibrates differently to the steel, and the pipes carry sound through the body of the piece. Found objects from the site are built into the surface, like e-waste from a smashed computer, a steel vent and PVC pipe.
-  cols: 3
-  wide_first: false
-  images:
-    - src: work/growing-signals/02.jpg
-      caption: Back in the lane
-    - src: work/growing-signals/03.jpg
-      caption: Inside, transducers and wiring
-    - src: work/growing-signals/04.jpg
-      caption: Plaster and e-waste surface
   sections:
+    - title: The composition
+      text:
+        - The film puts the lane and the composition together. Turn the sound up, it was made to be heard through the object.
+      video_file: work/growing-signals/film.mp4
+      video_poster: work/growing-signals/film.jpg
+      cols: 1
+      images:
+        - src: work/growing-signals/11.jpg
+          caption: Layering the recordings
     - title: Research
-      todo:
-        - "Davisons Place history (Queenstown Hotel, 1895) and what the four mics picked up"
-        - "Precedents: Christina Kubisch, Electrical Walks and Ryoji Ikeda, Test Pattern. What they showed you"
-        - "Anarchitecture (Gordon Matta-Clark) and how it shaped using found objects"
     - title: Listening to the site
       cols: 2
       images:
@@ -328,22 +328,32 @@
           caption: Plastered
         - src: work/growing-signals/10.jpg
           caption: Wiring the transducers
-    - title: The composition
-      cols: 1
+    - title: The object
+      cols: 3
+      wide_first: true
+      crop: tall
       images:
-        - src: work/growing-signals/11.jpg
-          caption: Layering the recordings
+        - src: work/growing-signals/photo-side.jpg
+          caption: The finished object
+        - src: work/growing-signals/photo-back.jpg
+          caption: Back, mesh and motor housing
+        - src: work/growing-signals/photo-surface.jpg
+          caption: Plaster, steel plate and pipe
+        - src: work/growing-signals/photo-board.jpg
+          caption: Printer board from the lane, set into the plaster
+        - src: work/growing-signals/photo-inside.jpg
+          caption: Inside, amp, wiring and transducers
+        - src: work/growing-signals/photo-motor.jpg
+          caption: Motor, roots and wiring
+        - src: work/growing-signals/photo-floor.jpg
+          caption: The floor, bark, moss and parts
     - title: What went wrong
-      todo:
-        - "Finger joint prototype failed under the heavier wood, so you moved to butt joins, nail gun and PVC glue"
-        - "Build order wasn't planned, so it was a scramble at the end. Next time map the build before touching materials"
-        - "The pin found on site and how it ended up in the object"
 
 - slug: urban-pulse
   title: Urban Pulse
   question: Can you feel like you are moving through space while staying completely still?
   todo:
-    - "Swap in high-res photos and a short video of the demo if you have one"
+    - "Swap in high-res photos (the visuals video is up top now; a phone video of the demo in the room would be great too)"
     - "Add the group (With) and your role"
     - "Fill in Research and What went wrong below"
   year: 2026
@@ -358,6 +368,10 @@
     - "3 projectors in a V + 4 speakers"
   place: SIAL Sound Studio, RMIT. Proposal for Campbell Arcade, Melbourne
   cover: work/urban-pulse/cover.jpg
+  hover_video: work/urban-pulse/hover.mp4
+  home_image: work/urban-pulse/home.jpg
+  hero_video: work/urban-pulse/demo.mp4
+  hero_poster: work/urban-pulse/demo-poster.jpg
   text:
     - Urban Pulse hits peripheral vision, directional sound and rhythm all at once, until the body stops telling the difference between real movement and designed movement.
     - Campbell Arcade, under Flinders Street Station, was built in the 1950s to move Olympic crowds underground. It was designed around flow, and it still has a pulse. Footsteps over five different floors, trains rumbling underneath, Myki readers firing, and a crowd wave every couple of minutes.
@@ -405,7 +419,11 @@
   spec: Web app
   place: Le Wagon Tokyo, final project
   cover: projects/tile-plans-tonight-grid.jpg
-  hero: projects/Plans-Tonight-Show-1.png
+  home_image: projects/Plans-Tonight-Show-1-web.jpg
+  home_fit: contain
+  home_bg: "#fff"
+  home_ink: dark
+  hero: projects/Plans-Tonight-Show-1-web.jpg
   url: https://www.planstonight.lol
   url_label: planstonight.lol
   text:
@@ -413,7 +431,7 @@
     - Built as the final project for Le Wagon Tokyo's 9 week coding bootcamp. Plans live in one place, so everyone can see the details and keep track of what's coming up.
   cols: 3
   images:
-    - src: projects/Plans-Tonight-Show.png
+    - src: projects/Plans-Tonight-Show-web.jpg
     - src: projects/Plans-Tonight-Home.png
     - src: projects/Plans-Tonight-MakePlans2.png
     - src: projects/Plans-Tonight-YourPlansTonight-fix.png
@@ -430,6 +448,10 @@
   spec: Web app
   place: Tokyo
   cover: projects/tile-kollab-laptop.jpg
+  home_image: projects/home-kollab-laptop.jpg
+  home_fit: contain
+  home_bg: "#fff"
+  home_ink: dark
   hero: projects/Kollab-Mock-Home-min.png
   url: https://kollabart-5a9192f4e8a9.herokuapp.com/
   url_label: Live app
@@ -437,57 +459,13 @@
     - An Airbnb for gallery spaces, built for artists and gallery owners in Tokyo. Galleries list their spaces and manage bookings, artists browse what's available and book a space for their next show, and the two can message each other in real time.
   wide_first: false
   images:
-    - src: projects/Kollab-Gallery-Select-min.png
-    - src: projects/Kollab-GalleryShow-min.png
-    - src: projects/Kollab-Dashboard-min.png
-    - src: projects/Kollab-Application-min.png
-
-- slug: supl
-  title: Stawell Underground Physics Lab
-  tools: [rails, ruby, javascript, html, css, bootstrap, figma, illustrator]
-  year: 2022
-  group: web
-  tags: [web, branding]
-  spec: UX research, branding and app prototype
-  place: Stawell Underground Physics Laboratory, Victoria
-  cover: projects/tile-supl-photo.jpg
-  hero: projects/Stawell.jpeg
-  text:
-    - SUPL is an underground lab 1km below Stawell, Victoria, joining the global search for dark matter. Being that deep cuts out cosmic interference, which makes it one of the most advanced labs in the southern hemisphere.
-    - This project took it from research through to a brand and app concept, starting with the problem, user research and personas, then working through prototypes to the final screens.
-  sections:
-    - title: Research
-      cols: 2
-      images:
-        - src: projects/ProblemDef.png
-        - src: projects/InitialResearch.png
-        - src: projects/UserResearch.png
-        - src: projects/Persona.png
-        - src: projects/HMW.png
-        - src: projects/Solution.png
-    - title: Prototyping
-      cols: 2
-      images:
-        - src: projects/Prototyping.png
-        - src: projects/Helmet.png
-        - src: projects/Framework.png
-        - src: projects/ApplicationProto.png
-    - title: Final screens
-      cols: 1
-      images:
-        - src: projects/Explore.png
-    - cols: 4
-      images:
-        - src: projects/ScreenShotSUPL.png
-        - src: projects/ScreenShotMap.png
-        - src: projects/ScreenShotHelmet.png
-        - src: projects/ScreenShotNFT.png
+    - src: projects/Kollab-Gallery-Select-min-web.jpg
+    - src: projects/Kollab-GalleryShow-min-web.jpg
+    - src: projects/Kollab-Dashboard-min-web.jpg
+    - src: projects/Kollab-Application-min-web.jpg
 
 - slug: gisele
   title: Gisèle
-  todo:
-    - "Check the story and course text reads right"
-    - "Add a photo of the real night if you have one (table, food, people)"
   year: 2026
   tools: [illustrator, photoshop, indesign]
   group: web
@@ -496,7 +474,13 @@
   place: Melbourne
   role: Concept, branding, menu and print design
   cover: work/gisele/cover-centred.jpg
+  home_image: work/gisele/logo.jpg
+  home_fit: contain
+  home_bg: "#eee6d9"
+  home_ink: dark
   hero: work/gisele/logo.jpg
+  hero_fit: contain
+  hero_bg: "#eee6d9"
   text:
     - Gisèle is one table, one night, one menu. An Indonesian dinner in four courses, built around four words. Équilibre, Le Gage, L'Offrande and Espiègle. Balance, loyalty, giving and play.
     - The name comes from Fisela, an Indonesian name with its roots in the French Gisèle. That mix sits at the centre of the whole thing. Indonesian flavour, French names, a pledge made in four courses.
@@ -521,6 +505,25 @@
           caption: Four courses, four promises
         - src: work/gisele/pattern.jpg
           caption: Pattern
+    - title: The night
+      text:
+        - The dinner itself. Printed menus laid over patterned placemats, then the four courses in order.
+      cols: 2
+      images:
+        - src: work/gisele/night-menu.jpg
+          caption: Menu on the patterned placemat
+        - src: work/gisele/night-card.jpg
+          caption: Menu cover
+    - cols: 4
+      images:
+        - src: work/gisele/night-1-scallop.jpg
+          caption: "1. Équilibre. Kerang sambal jeruk nipis"
+        - src: work/gisele/night-2-sate.jpg
+          caption: "2. Le Gage. Sate ayam"
+        - src: work/gisele/night-3-fish.jpg
+          caption: "3. L'Offrande. Ikan kakap putih bakar"
+        - src: work/gisele/night-4-martabak.jpg
+          caption: "4. Espiègle. Martabak manis"
 
 - slug: wpu
   title: WPÜ Shinjuku
@@ -530,36 +533,36 @@
   spec: Pitch deck and posters, Room Next Door
   place: Shinjuku, Tokyo
   cover: projects/tile-wpu-rnd-logo-c.jpg
-  hero: projects/Wpu_Pitch1.png
-  todo:
-    - "Write a couple of lines on what WPÜ and Room Next Door are and what you made"
+  hero: false
   text:
-    - Draft. Add a couple of lines on what WPÜ and Room Next Door are and what you made for them.
-  crop: carousel
+    - "WPÜ is a hotel in Shinjuku that runs as a community hub for artists from around the world, built around three things. Room 303 Radio, a community station broadcasting live DJ sets and shows from inside the hotel. The gallery, with a rotating programme of exhibitions open to anyone. And WPÜ AIR, an artist in residence program where artists live and make work in the building, then show it in the gallery and rooms."
+    - "I was part of the event management team, working with artists on their exhibition layouts, and designed the pitch deck and flyers for Room Next Door."
+  crop: viewer
   images:
-    - src: projects/Wpu_Pitch2.png
-    - src: projects/Wpu_Pitch3.png
-    - src: projects/Wpu_Pitch4.png
-    - src: projects/Wpu_Pitch5.png
-    - src: projects/Wpu_Pitch6.png
+    - src: projects/Wpu_Pitch1-web.jpg
+    - src: projects/Wpu_Pitch2-web.jpg
+    - src: projects/Wpu_Pitch3-web.jpg
+    - src: projects/Wpu_Pitch4-web.jpg
+    - src: projects/Wpu_Pitch5-web.jpg
+    - src: projects/Wpu_Pitch6-web.jpg
     - src: projects/Wpu_Pitch7.png
-    - src: projects/Wpu_Pitch8.png
-    - src: projects/Wpu_Pitch9.png
-    - src: projects/Wpu_Pitch_1.png
-    - src: projects/Wpu_Pitch11.png
-    - src: projects/Wpu_Pitch12.png
-    - src: projects/Wpu_Pitch13.png
-    - src: projects/Wpu_Pitch14.png
+    - src: projects/Wpu_Pitch8-web.jpg
+    - src: projects/Wpu_Pitch9-web.jpg
+    - src: projects/Wpu_Pitch_1-web.jpg
+    - src: projects/Wpu_Pitch11-web.jpg
+    - src: projects/Wpu_Pitch12-web.jpg
+    - src: projects/Wpu_Pitch13-web.jpg
+    - src: projects/Wpu_Pitch14-web.jpg
   sections:
     - title: Event flyers
       text:
         - Flyers for nights at WPÜ.
       cols: 2
       images:
-        - src: projects/Poster_1-min.png
-        - src: projects/Poster_2-min.png
-        - src: projects/Poster_3-min.png
-        - src: projects/Poster_4-min.png
+        - src: projects/Poster_1-min-web.jpg
+        - src: projects/Poster_2-min-web.jpg
+        - src: projects/Poster_3-min-web.jpg
+        - src: projects/Poster_4-min-web.jpg
     - title: In the gallery, Sankofa Flora × eejebee
       text:
         - I was also on WPÜ's event management team, helping artists set up their exhibitions in the gallery. For Sankofa Flora, a show of soil, plants and sound by eejebee, I worked with him on the spatial layout of the room.
@@ -578,6 +581,8 @@
   spec: Brand, apparel and film
   place: Melbourne
   cover: projects/tile-alterphorm-white.jpg
+  hover_video: work/alterphorm/hover.mp4
+  home_image: work/alterphorm/poster.jpg
   video: Ab6wLRUVB2s
   text:
     - ALTERPHORM grew out of the stuff that shapes a lot of kids growing up in Melbourne, if they choose to follow it. Digging through second hand clothes to build your own style. Trying the same trick at the skatepark until your body gives out. Chasing the perfect shot on a film camera without wasting a frame. Going out with friends to some gritty unlisted event in the middle of nowhere.
@@ -585,116 +590,112 @@
   cols: 1
   images:
     - src: projects/AP_LogoLabel.png
-    - src: projects/TShirtMockup2.png
+    - src: projects/TShirtMockup2-web.jpg
 
 - slug: zines-print
   title: Zines & Print
   tools: [illustrator, photoshop]
+  tools_bottom: true
   year: "2022–24"
   group: photo
   tags: [branding]
   spec: Zines, posters and flyers
   cover: projects/tile-zines-2.jpg
+  home_image: projects/home-zines-books.jpg
+  home_fit: contain
+  home_bg: "#e9e9e9"
+  home_ink: dark
   hero: false
   sections:
     - title: Tokyo Circus 2022, mock zine
       text:
-        - Short description goes here. What the zine was for, who it was with, what you made.
+        - "During my first year in Japan, I regularly travelled to Tokyo to attend ENSITE, a techno party run by close friends, where I photographed the events. This zine documents those nights and my experience of a music culture that is both remarkably large and deeply underground, an experience that shaped how I see underground culture."
       cols: 2
       images:
-        - src: projects/2Bookmockup-min.png
-        - src: projects/BookMockup-min.png
+        - src: projects/2Bookmockup-min-web.jpg
+        - src: projects/BookMockup-min-web.jpg
     - cols: 4
       images:
-        - src: projects/Cover1-min.png
-        - src: projects/Cover2-min.png
-        - src: projects/Cover3-min.png
-        - src: projects/Cover4-min.png
+        - src: projects/Cover1-min-web.jpg
+        - src: projects/Cover2-min-web.jpg
+        - src: projects/Cover3-min-web.jpg
+        - src: projects/Cover4-min-web.jpg
     - title: Thea Zine
       text:
-        - Short description goes here. What Thea is and what you did for it.
+        - "THEA (テア) is an independent print magazine and creative community based in Tokyo, focused on art, fashion, photography and personal identity. Each issue runs 80+ pages of interviews, artist submissions and visual work."
       cols: 2
       images:
-        - src: projects/Mock01-min.png
-        - src: projects/Mock02-min.png
+        - src: projects/Mock01-min-web.jpg
+        - src: projects/Mock02-min-web.jpg
     - title: Posters and flyers
       cols: 3
       images:
-        - src: projects/Zineposter2-min.png
+        - src: projects/Zineposter2-min-web.jpg
           caption: Zine Party
-        - src: projects/Daaronsmock-min.png
+        - src: projects/Daaronsmock-min-web.jpg
           caption: DAARONS x RILES
-        - src: projects/Foliamockup-min.png
+        - src: projects/Foliamockup-min-web.jpg
           caption: FOLIA x LOVED
-        - src: projects/Mockup1234-min.png
+        - src: projects/Mockup1234-min-web.jpg
           caption: Halloween at HVEN
-        - src: projects/Goon_product-min.png
+        - src: projects/Goon_product-min-web.jpg
           caption: Goontex invite card
 
 - slug: photography
-  title: Festival Photography
-  todo:
-    - "Split the photos into a section per festival, spread evenly:"
-    - "Beyond The Valley 2024"
-    - "Let Them Eat Cake 2024"
-    - "Pitch 2024"
-    - "Gojuichi Festival, Japan"
-    - "Tokyo 2022–23"
-    - "Loved Tokyo 2025"
+  title: Photography
   year: "2023–25"
   group: photo
   tags: [photo]
   cover: projects/photo-cover-crowd.jpg
   hero: false
-  cols: 6
-  crop: tall
-  wide_first: false
+  split: true
+  spec: Film and digital, festivals and club nights
+  text:
+    - "Starting out shooting portraits allowed me to meet artists from all over the world in Japan, considering how much of a creative community hub Tokyo is. This opened up more doors, and before long I was shooting festivals like Beyond The Valley, Pitch Music & Arts and Let Them Eat Cake thanks to all these creative friends."
+    - "Living this lifestyle changed my perspective and philosophy about people. I learned about so many mediums of art and ways of living from people all over the world, and I'd end up introducing people to each other. This turned into some really great collabs where I felt like the glue between the collaborating artists."
+    - "Since then, I've stepped back from behind the camera to make my own work. Being around these types of artists has changed how I think about what being an artist actually means, and that's what I'm taking into it."
   images:
-    - src: "projects/@_@-68.jpeg"
-    - src: "projects/@_@-69.jpeg"
-    - src: "projects/@_@-64.jpeg"
-    - src: "projects/@_@-66.jpeg"
-    - src: "projects/C0U6080-R1-11-14.JPG"
-    - src: "projects/C0U6081-R1-14-23.JPG"
-    - src: "projects/C0U6081-R1-11-26.JPG"
-    - src: "projects/C0U6081-R1-03-34.JPG"
-    - src: "projects/@_@-34.jpeg"
-    - src: "projects/@_@-28.jpeg"
-    - src: "projects/@_@-43.jpeg"
-    - src: "projects/@_@-29.jpeg"
-    - src: "projects/C0U6080-R1-15-10.jpg"
-    - src: "projects/C0U6080-R1-17-8.jpg"
-    - src: "projects/C0U6080-R1-18-7.jpg"
-    - src: "projects/C0U6079-R1-02-3.JPG"
-    - src: "projects/IMG_1837.JPG"
-    - src: "projects/IMG_1839.JPG"
-    - src: "projects/IMG_1841.JPG"
-    - src: "projects/IMG_1870.JPG"
+    - src: "projects/@_@-29-web.jpg"
+    - src: "projects/@_@-43-web.jpg"
+    - src: "projects/@_@-34-web.jpg"
+    - src: "projects/@_@-28-web.jpg"
+    - src: "projects/@_@-68-web.jpg"
+    - src: "projects/@_@-69-web.jpg"
+    - src: "projects/@_@-64-web.jpg"
+    - src: "projects/@_@-66-web.jpg"
+    - src: "projects/C0U6081-R1-14-23-web.jpg"
+    - src: "projects/C0U6081-R1-11-26-web.jpg"
+    - src: "projects/C0U6081-R1-03-34-web.jpg"
     - src: "projects/IMG_2547.jpeg"
     - src: "projects/IMG_2487.JPG"
     - src: "projects/IMG_2497.JPG"
     - src: "projects/IMG_2530.JPG"
+    - src: "projects/C0U6080-R1-15-10-web.jpg"
+    - src: "projects/C0U6080-R1-17-8-web.jpg"
+    - src: "projects/C0U6080-R1-18-7-web.jpg"
+    - src: "projects/C0U6079-R1-02-3-web.jpg"
+    - src: "projects/IMG_1837-web.jpg"
+    - src: "projects/IMG_1839-web.jpg"
+    - src: "projects/IMG_1841-web.jpg"
+    - src: "projects/IMG_1870.JPG"
     - src: "projects/IMG_4704.jpg"
     - src: "projects/IMG_4705.jpg"
-    - src: "projects/C0U6078-R1-03-22.jpg"
-    - src: "projects/C0U6078-R1-00-25.jpg"
-    - src: "projects/000018.jpg"
-    - src: "projects/IMG_0495.jpg"
-    - src: "projects/IMG_0471.jpg"
-    - src: "projects/IMG_0487.jpg"
+    - src: "projects/C0U6078-R1-03-22-web.jpg"
+    - src: "projects/C0U6078-R1-00-25-web.jpg"
+    - src: "projects/000018-web.jpg"
+    - src: "projects/IMG_0495-web.jpg"
+    - src: "projects/IMG_0471-web.jpg"
+    - src: "projects/IMG_0487-web.jpg"
     - src: "projects/IMG_4098.jpg"
-    - src: "projects/IMG_4093.jpg"
     - src: "projects/IMG_4092.jpg"
     - src: "projects/IMG_4088.jpg"
-    - src: "projects/IMG_9020.jpg"
     - src: "projects/IMG_9021.jpg"
     - src: "projects/IMG_9023.jpg"
-    - src: "projects/IMG_9026.jpg"
     - src: "projects/IMG_0705.jpeg"
-    - src: "projects/IMG_0745.jpg"
+    - src: "projects/IMG_0745-web.jpg"
     - src: "projects/IMG_0867.jpg"
     - src: "projects/IMG_0879.jpeg"
-    - src: "projects/IMG_3064.jpg"
-    - src: "projects/@_@-10.jpeg"
-    - src: "projects/IMG_3084.jpg"
+    - src: "projects/IMG_3064-web.jpg"
+    - src: "projects/@_@-10-web.jpg"
+    - src: "projects/IMG_3084-web.jpg"
     - src: "projects/IMG_3777.jpeg"

@@ -11,12 +11,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
     <%= stylesheet_link_tag "gallery" %>
+    <%# remember if the side index was hidden, before the page draws (no flash) %>
+    <script>try { if (localStorage.getItem('side') === 'closed') document.documentElement.classList.add('side-closed'); } catch (e) {}</script>
   </head>
   <body>
+    <%# shows in place of the side index when it's hidden, same as the home page header %>
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="topbar-name">Cadeyrn Rattur</a>
+        <button type="button" class="side-toggle" aria-label="Show index">Index &rarr;</button>
+      </div>
+      <nav class="topbar-nav" aria-label="Main">
+        <a href="/work/"<%= ' class="is-current"' if current_page.url == '/work/' %>>Archive</a>
+        <a href="/artist/"<%= ' class="is-current"' if current_page.url.start_with?('/artist') %>>About</a>
+        <a href="/contact/"<%= ' class="is-current"' if current_page.url.start_with?('/contact') %>>Contact</a>
+        <a href="https://docs.google.com/document/d/1d0SwgwT8lKb9kPgaf7JVo8geTBm0Xx7MpPJgKOh7c8o/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+        <a href="https://www.instagram.com/kayywhat/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <%= partial 'partials/mobile_menu' %>
+    </header>
     <div class="shell">
       <%= partial 'partials/index_nav', locals: { current: lp ? lp.slug : nil } %>
       <main class="main">
         <%= yield %>
+        <%= partial 'partials/footer' %>
       </main>
     </div>
     <%= javascript_include_tag "gallery" %>

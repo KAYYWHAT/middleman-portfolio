@@ -16,6 +16,22 @@
   # crop: square or landscape crops every image to the same shape for an even grid
   gallery = ->(images, cols, wide_first, crop = nil) {
     return '' if images.nil? || images.empty?
+    # crop: viewer, one big image with a row of thumbnails under it.
+    # Thumbnails come from images/projects/thumbs/ when they exist.
+    if crop == 'viewer'
+      thumb = ->(src) {
+        t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{^projects/}, 'projects/thumbs/').sub(/\.\w+$/, '.jpg')
+        File.exist?(File.join('source/images', t)) ? t : src
+      }
+      out = %(<section class="viewer"><figure class="viewer-main">#{image_tag(images.first.src, alt: project.title)}</figure>)
+      out << '<div class="viewer-under">'
+      out << %(<p class="viewer-count"><span class="viewer-n">1</span> / #{images.size}<span class="viewer-keys">&larr; &rarr;</span></p>)
+      out << '<div class="viewer-thumbs">'
+      images.each_with_index do |im, n|
+        out << %(<button type="button" class="#{'is-on' if n.zero?}" data-full="#{image_path(im.src)}" aria-label="Photo #{n + 1}">#{image_tag(thumb.(im.src), alt: '', loading: 'lazy')}</button>)
+      end
+      return out << '</div></div></section>'
+    end
     out = %(<section class="work-images cols-#{cols || 2}#{' wide-first' if wide_first}#{" crop-#{crop}" if crop}">)
     images.each do |im|
       out << '<figure>'
@@ -30,14 +46,49 @@
     out << '</section>'
   }
 %>
+<% if project.split %>
+<%# split: true, big photo on the left, title, text and a grid of thumbnails on the right %>
+<%
+  thumb = ->(src) {
+    t = src.sub(/-web(\.\w+)$/, '\\1').sub(%r{^projects/}, 'projects/thumbs/').sub(/\.\w+$/, '.jpg')
+    File.exist?(File.join('source/images', t)) ? t : src
+  }
+  ims = project.images || []
+%>
+<article class="work work-split-viewer viewer">
+  <figure class="viewer-main"><%= image_tag(ims.first.src, alt: project.title) %></figure>
+  <div class="split-info">
+    <h1 class="work-title"><%= project.title %><% if project.year %> <span>(<%= project.year %>)</span><% end %></h1>
+    <% if project.spec %><p class="work-spec"><%= project.spec %></p><% end %>
+    <div class="work-text"><% (project.text || []).each do |para| %><p><%= para %></p><% end %></div>
+    <p class="viewer-count"><span class="viewer-n">1</span> / <%= ims.size %><span class="viewer-keys">&larr; &rarr;</span></p>
+    <div class="viewer-thumbs split-grid">
+      <% ims.each_with_index do |im, n| %>
+        <button type="button" class="<%= 'is-on' if n.zero? %>" data-full="<%= image_path(im.src) %>" aria-label="Photo <%= n + 1 %>"><%= image_tag(thumb.(im.src), alt: '', loading: 'lazy') %></button>
+      <% end %>
+    </div>
+    <nav class="work-pager">
+      <a href="/work/<%= prev_p.slug %>/">&larr; <%= prev_p.title %></a>
+      <a href="/work/<%= next_p.slug %>/"><%= next_p.title %> &rarr;</a>
+    </nav>
+  </div>
+</article>
+<% else %>
 <% side = project.side && !project.video && project.hero != false %>
 <article class="work<%= ' work-side' if side %>">
-  <% if project.video %>
+  <% if project.hero_video %>
+    <%# hero_video: your own video file up top, with sound and controls %>
+    <figure class="work-hero work-film">
+      <video src="/images/<%= project.hero_video %>"<% if project.hero_poster %> poster="/images/<%= project.hero_poster %>"<% end %> controls playsinline preload="metadata"></video>
+    </figure>
+  <% elsif project.video %>
     <figure class="work-hero work-video">
       <iframe src="https://www.youtube-nocookie.com/embed/<%= project.video %>" title="<%= project.title %>" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </figure>
   <% elsif project.hero != false && !side %>
-    <figure class="work-hero">
+    <%# hero_crop: "50% 60%" crops the hero to a wide 3:2 frame, focused on that point %>
+    <%# hero_fit: contain shows the whole hero (logos), on hero_bg if given %>
+    <figure class="work-hero<%= ' is-cropped' if project.hero_crop %><%= ' is-contain' if project.hero_fit == 'contain' %>" style="<%= "--focus: #{project.hero_crop};" if project.hero_crop %><%= "background: #{project.hero_bg};" if project.hero_bg %>">
       <%= img.(project.hero || project.cover, project.title) %>
     </figure>
   <% end %>
@@ -70,7 +121,8 @@
     <aside class="todo"><strong>To do</strong><ul><% project.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>
   <% end %>
 
-  <% if project.text || project.place || project.with || project.role || project.url || project.tools || project.awards %>
+  <% top_tools = project.tools && !project.tools_bottom %>
+  <% if project.text || project.place || project.with || project.role || project.url || top_tools || project.awards %>
     <div class="work-body">
       <dl class="work-meta">
         <% [['Site', project.place], ['With', project.with], ['Role', project.role]].each do |k, v| %>
@@ -82,7 +134,7 @@
         <% if project.url %>
           <dt>Link</dt><dd><a href="<%= project.url %>" target="_blank" rel="noopener"><%= project.url_label || 'Visit' %> &nearr;</a></dd>
         <% end %>
-        <% if project.tools %>
+        <% if top_tools %>
           <dt>Tools</dt><dd><%= partial 'partials/tools', locals: { keys: project.tools } %></dd>
         <% end %>
       </dl>
@@ -105,13 +157,18 @@
   <%= gallery.(project.images, project.cols, project.wide_first != false, project.crop) %>
 
   <% (project.sections || []).each do |s| %>
-    <% next unless s.images || s.text || s.video || (development? && s.todo) %>
+    <% next unless s.images || s.text || s.video || s.video_file || (development? && s.todo) %>
     <section class="work-section<%= ' no-title' unless s.title %>">
       <% if s.title %><h2 class="work-section-title"><%= s.title %></h2><% end %>
       <% if development? && s.todo %>
         <aside class="todo"><ul><% s.todo.each do |t| %><li><%= t %></li><% end %></ul></aside>
       <% end %>
       <% (s.text || []).each do |para| %><p class="work-section-text"><%= para %></p><% end %>
+      <% if s.video_file %>
+        <figure class="work-section-video work-film">
+          <video src="/images/<%= s.video_file %>"<% if s.video_poster %> poster="/images/<%= s.video_poster %>"<% end %> controls playsinline preload="none"></video>
+        </figure>
+      <% end %>
       <% if s.video %>
         <figure class="work-video work-section-video">
           <iframe src="https://www.youtube-nocookie.com/embed/<%= s.video %>" title="<%= s.title %>" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -125,10 +182,16 @@
     <p class="see-also">Also at WPÜ: <a href="/work/<%= other.slug %>/"><%= other.title %> &rarr;</a></p>
   <% end %>
 
+  <%# tools_bottom: true puts the tools at the end of the page instead of the top %>
+  <% if project.tools && project.tools_bottom %>
+    <dl class="work-meta work-tools-bottom"><dt>Tools</dt><dd><%= partial 'partials/tools', locals: { keys: project.tools } %></dd></dl>
+  <% end %>
+
   <nav class="work-pager">
     <a href="/work/<%= prev_p.slug %>/">&larr; <%= prev_p.title %></a>
     <a href="/work/<%= next_p.slug %>/"><%= next_p.title %> &rarr;</a>
   </nav>
 </article>
+<% end %>
 
 <div class="lightbox" hidden><img alt=""></div>

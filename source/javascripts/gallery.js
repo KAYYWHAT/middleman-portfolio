@@ -67,14 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Contact page: click the email to copy it
 document.addEventListener('DOMContentLoaded', () => {
-  const btn = document.querySelector('.copy-email');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
+  document.querySelectorAll('.copy-email').forEach((btn) => btn.addEventListener('click', () => {
     navigator.clipboard.writeText(btn.dataset.email).then(() => {
       btn.textContent = 'Copied';
       setTimeout(() => { btn.textContent = btn.dataset.email; }, 1800);
     }).catch(() => { window.location.href = 'mailto:' + btn.dataset.email; });
-  });
+  }));
 });
 
 // Contact-sheet rows: give each photo its real shape so rows line up
@@ -235,4 +233,168 @@ document.addEventListener('DOMContentLoaded', () => {
   const load = () => run().then(() => { el.hidden = false; }).catch(() => {});
   load();
   setInterval(load, 60 * 1000);
+});
+
+// Home: hover a project in the list and the background changes to it (and
+// plays its clip if it has one). Left alone, it slowly cycles through them.
+document.addEventListener('DOMContentLoaded', () => {
+  const slides = [...document.querySelectorAll('.home-slide')];
+  if (!slides.length) return;
+  const rows = [...document.querySelectorAll('a.home-row')];
+  let at = 0, hovering = false;
+
+  const show = (i) => {
+    at = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === at;
+      s.classList.toggle('is-on', on);
+      // clips play whenever their project is showing
+      const v = s.querySelector('video');
+      if (v) {
+        if (on) {
+          if (!v.src) v.src = v.dataset.src;
+          v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+        } else {
+          v.classList.remove('is-playing');
+          setTimeout(() => { if (!s.classList.contains('is-on')) v.pause(); }, 700);
+        }
+      }
+      // YouTube: loaded the first time it shows, then muted and looping
+      const yt = s.querySelector('.home-yt');
+      if (yt && on && !yt.firstChild) {
+        const id = yt.dataset.yt;
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&modestbranding=1&rel=0`;
+        f.allow = 'autoplay; encrypted-media';
+        f.tabIndex = -1;
+        f.addEventListener('load', () => f.classList.add('is-ready'));
+        yt.appendChild(f);
+      }
+    });
+    document.body.classList.toggle('ink-dark', slides[at].dataset.ink === 'dark');
+    rows.forEach((r) => r.classList.toggle('is-on', r.dataset.slug === slides[at].dataset.slug));
+    // load the next image early so the fade is clean
+    const n = slides[(at + 1) % slides.length].querySelector('img');
+    if (n) n.loading = 'eager';
+  };
+
+  rows.forEach((r, i) => {
+    r.addEventListener('mouseenter', () => { hovering = true; show(slides.findIndex((s) => s.dataset.slug === r.dataset.slug)); });
+  });
+  const list = document.querySelector('.home-index');
+  list.addEventListener('mouseleave', () => { hovering = false; show(at); });
+
+  const tick = () => {
+    const s = slides[at];
+    const wait = s.querySelector('video, .home-yt') ? 9000 : 4500;
+    // hold the slide while the phone menu is open, so the colours stay put
+    setTimeout(() => { if (!hovering && !document.body.classList.contains('menu-open')) show(at + 1); tick(); }, wait);
+  };
+  // start the first slide properly, so its clip plays straight away
+  show(0);
+  tick();
+});
+
+// Strips (crop: strip): a count under the row, and a mouse wheel scrolls it
+// sideways once you're over it (so mouse users can get along it too).
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.crop-strip').forEach((strip) => {
+    const figs = strip.querySelectorAll('figure');
+    const hint = document.createElement('p');
+    hint.className = 'strip-hint';
+    hint.innerHTML = `<span>${figs.length} photos</span><span>Scroll &rarr;</span>`;
+    strip.after(hint);
+    strip.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // trackpad already scrolls sideways
+      const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+      const start = strip.scrollLeft <= 0;
+      if ((e.deltaY > 0 && end) || (e.deltaY < 0 && start)) return; // let the page carry on
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }, { passive: false });
+  });
+});
+
+// Viewer (crop: viewer): click a thumbnail to show it big. Click the big
+// image, or use the arrow keys, to step through.
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.querySelector('.viewer');
+  if (!box) return;
+  const main = box.querySelector('.viewer-main img');
+  const n = box.querySelector('.viewer-n');
+  const strip = box.querySelector('.viewer-thumbs');
+  const thumbs = [...strip.querySelectorAll('button')];
+  let at = 0;
+
+  const show = (i) => {
+    at = (i + thumbs.length) % thumbs.length;
+    const t = thumbs[at];
+    thumbs.forEach((b) => b.classList.toggle('is-on', b === t));
+    n.textContent = at + 1;
+    main.classList.add('is-loading');
+    const next = new Image();
+    next.onload = () => { main.src = next.src; main.classList.remove('is-loading'); };
+    next.src = t.dataset.full;
+    // keep the chosen thumbnail in view, roughly centred
+    strip.scrollTo({ left: t.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
+    // load the one after early
+    new Image().src = thumbs[(at + 1) % thumbs.length].dataset.full;
+  };
+
+  // the count and thumbnails line up with the edges of the big image
+  const under = box.querySelector('.viewer-under');
+  const fit = () => { if (under && main.clientWidth) under.style.width = main.clientWidth + 'px'; };
+  main.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  fit();
+
+  thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  main.addEventListener('click', (e) => {
+    const r = main.getBoundingClientRect();
+    show(e.clientX - r.left < r.width / 3 ? at - 1 : at + 1);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+});
+
+// Hide / show the side index. Remembered between pages.
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  document.querySelectorAll('.side-toggle').forEach((b) => b.addEventListener('click', () => {
+    const closed = root.classList.toggle('side-closed');
+    try { localStorage.setItem('side', closed ? 'closed' : 'open'); } catch (e) {}
+  }));
+});
+
+// Phones: Menu opens a full screen menu, Close or Esc shuts it.
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.menu-btn');
+  const panel = document.getElementById('menu-panel');
+  if (!btn || !panel) return;
+  const set = (open) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('menu-open', open);
+    if (!open) document.body.classList.remove('menu-scrolled');
+    else panel.scrollTop = 0;
+  };
+  panel.addEventListener('scroll', () => {
+    document.body.classList.toggle('menu-scrolled', panel.scrollTop > 12);
+  }, { passive: true });
+  btn.addEventListener('click', () => set(panel.hidden));
+  panel.querySelector('.menu-close').addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+});
+
+// Footer clock: local time in Melbourne and Tokyo, ticks every 30 seconds.
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('.foot-clock');
+  if (!el) return;
+  const t = (zone) => new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', timeZone: zone }).replace(' ', '').toLowerCase();
+  const tick = () => { el.textContent = `MEL ${t('Australia/Melbourne')} · TYO ${t('Asia/Tokyo')}`; };
+  tick();
+  setInterval(tick, 30 * 1000);
 });

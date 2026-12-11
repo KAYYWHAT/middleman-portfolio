@@ -61,7 +61,6 @@ end
   'planstonight'   => 'plans-tonight',
   'wpu'            => 'wpu',
   'kollab'         => 'kollab',
-  'supldarkmatter' => 'supl',
   'alterphorm'     => 'alterphorm',
   'gallery'        => 'zines-print',
   'photography'    => 'photography',
@@ -90,8 +89,13 @@ helpers do
   # Projects with the same year keep their order from projects.yml.
   def projects_in_order
     order = project_groups.map(&:first)
-    data.projects.each_with_index
+    data.projects.reject { |p| p.not_live && build? }.each_with_index
         .sort_by { |p, i| [order.index(p.group) || 99, -year_key(p), i] }
         .map(&:first)
   end
+end
+
+# not_live: true in projects.yml leaves the page out of the live build
+configure :build do
+  data.projects.each { |p| ignore "/work/#{p.slug}/index.html" if p.not_live }
 end

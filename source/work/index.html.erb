@@ -1,0 +1,33 @@
+<%
+  projects = projects_in_order
+  order = %w[light sound projection stage data web branding photo]
+  tag_counts = projects.flat_map { |p| p.tags || [] }.tally.sort_by { |t, _| order.index(t) || 99 }
+%>
+<header class="filters" role="toolbar" aria-label="Filter work">
+  <div class="filter-row">
+    <button class="filter is-on" data-filter="all">All<sup><%= projects.size %></sup></button>
+    <% project_groups.each do |key, label| %>
+      <button class="filter" data-filter="<%= key %>"><%= label %><sup><%= projects.count { |p| p.group == key } %></sup></button>
+    <% end %>
+  </div>
+  <div class="filter-row filter-row-tags">
+    <% tag_counts.each do |tag, n| %>
+      <button class="filter" data-filter="<%= tag %>"><%= { 'photo' => 'Photography' }[tag] || tag.capitalize %><sup><%= n %></sup></button>
+    <% end %>
+  </div>
+</header>
+
+<section class="grid">
+  <% projects.each do |p| %>
+    <a class="tile" href="/work/<%= p.slug %>/" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>"<% if p.hover_video %> data-video="/images/<%= p.hover_video %>"<% end %>>
+      <div class="tile-img">
+        <% if p.cover && !p.draft %>
+          <%= image_tag p.cover, alt: p.title, loading: 'lazy' %>
+        <% else %>
+          <span class="ph">image to come</span>
+        <% end %>
+      </div>
+      <p class="tile-cap"><span><%= p.title %><% if p.collab %> <span class="collab">× <%= p.collab %></span><% end %><% if p.note %> <span class="tile-note">(<%= p.note %>)</span><% end %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
+    </a>
+  <% end %>
+</section>

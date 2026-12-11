@@ -1,33 +1,47 @@
+---
+layout: home
+---
 <%
-  projects = projects_in_order
-  order = %w[light sound projection stage data web branding photo]
-  tag_counts = projects.flat_map { |p| p.tags || [] }.tally.sort_by { |t, _| order.index(t) || 99 }
+  # Every finished project with an image, newest first inside each section.
+  # home_image: in projects.yml overrides the cover for the big background.
+  items = projects_in_order.select { |p| p.cover && !p.draft && !p.not_live }
+  # the background cycle starts with these, then everything else in list order
+  first = %w[undercurrent growing-signals alterphorm]
+  slides = items.sort_by { |p| [first.index(p.slug) || first.size, items.index(p)] }
+  label = { 'photo' => 'Photography' }
 %>
-<header class="filters" role="toolbar" aria-label="Filter work">
-  <div class="filter-row">
-    <button class="filter is-on" data-filter="all">All<sup><%= projects.size %></sup></button>
-    <% project_groups.each do |key, label| %>
-      <button class="filter" data-filter="<%= key %>"><%= label %><sup><%= projects.count { |p| p.group == key } %></sup></button>
-    <% end %>
-  </div>
-  <div class="filter-row filter-row-tags">
-    <% tag_counts.each do |tag, n| %>
-      <button class="filter" data-filter="<%= tag %>"><%= { 'photo' => 'Photography' }[tag] || tag.capitalize %><sup><%= n %></sup></button>
-    <% end %>
-  </div>
+<div class="home-bg" aria-hidden="true">
+  <% slides.each_with_index do |p, i| %>
+    <div class="home-slide<%= ' is-on' if i.zero? %><%= ' is-contain' if p.home_fit == 'contain' %>" data-slug="<%= p.slug %>"<% if p.home_ink == 'dark' %> data-ink="dark"<% end %><% if p.home_bg %> style="background:<%= p.home_bg %>"<% end %>>
+      <%= image_tag(p.home_image || p.cover, alt: '', loading: i < 2 ? 'eager' : 'lazy') %>
+      <% if p.hover_video %><video data-src="/images/<%= p.hover_video %>" muted loop playsinline></video><% end %>
+      <% if p.home_youtube %><div class="home-yt" data-yt="<%= p.home_youtube %>"></div><% end %>
+    </div>
+  <% end %>
+</div>
+
+<header class="home-top">
+  <a href="/" class="home-name">Cadeyrn Rattur</a>
+  <nav class="home-nav" aria-label="Main">
+    <a href="/work/">Archive</a>
+    <a href="/artist/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="https://docs.google.com/document/d/1d0SwgwT8lKb9kPgaf7JVo8geTBm0Xx7MpPJgKOh7c8o/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+    <a href="https://www.instagram.com/kayywhat/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <%= partial 'partials/mobile_menu' %>
 </header>
 
-<section class="grid">
-  <% projects.each do |p| %>
-    <a class="tile" href="/work/<%= p.slug %>/" data-tags="<%= ([p.group] + (p.tags || [])).join(' ') %>"<% if p.hover_video %> data-video="/images/<%= p.hover_video %>"<% end %>>
-      <div class="tile-img">
-        <% if p.cover && !p.draft %>
-          <%= image_tag p.cover, alt: p.title, loading: 'lazy' %>
-        <% else %>
-          <span class="ph">image to come</span>
-        <% end %>
-      </div>
-      <p class="tile-cap"><span><%= p.title %><% if p.collab %> <span class="collab">× <%= p.collab %></span><% end %><% if p.note %> <span class="tile-note">(<%= p.note %>)</span><% end %></span><% if p.year %><span class="tile-year"><%= p.year %></span><% end %></p>
+<section class="home-index" aria-label="Projects">
+  <p class="home-line">Spatial, sound and light. Melbourne / Tokyo <span class="side-readout" hidden><span class="readout-dot"></span><span class="readout-text"></span></span></p>
+  <div class="home-row home-head"><span>Year</span><span>Project</span><span>Medium</span></div>
+  <% items.each do |p| %>
+    <a class="home-row" href="/work/<%= p.slug %>/" data-slug="<%= p.slug %>">
+      <span><%= p.year %></span>
+      <span><%= p.title %><% if p.collab %> × <%= p.collab %><% end %></span>
+      <span><%= (p.tags || []).map { |t| label[t] || t.capitalize }.join(' / ') %></span>
     </a>
   <% end %>
 </section>
+
+<%= partial 'partials/footer', locals: { extra: 'home-foot' } %>

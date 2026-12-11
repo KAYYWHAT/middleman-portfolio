@@ -1,0 +1,24 @@
+<%# phones only: a Menu button that opens a full screen menu %>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+<div class="menu-panel" id="menu-panel" hidden>
+  <div class="menu-panel-top">
+    <a href="/" class="menu-panel-name">Cadeyrn Rattur</a>
+    <button type="button" class="menu-close">Close</button>
+  </div>
+  <nav class="menu-main" aria-label="Main">
+    <a href="/work/">Archive</a>
+    <a href="/artist/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="https://docs.google.com/document/d/1d0SwgwT8lKb9kPgaf7JVo8geTBm0Xx7MpPJgKOh7c8o/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+    <a href="https://www.instagram.com/kayywhat/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <nav class="menu-work" aria-label="Work">
+    <% project_groups.each do |key, label| %>
+      <% items = projects_in_order.select { |p| p.group == key && !(p.not_live && build?) } %>
+      <% next if items.empty? %>
+      <p class="menu-head"><%= label %></p>
+      <% items.each do |p| %><a href="/work/<%= p.slug %>/"><span><%= p.title %></span><span><%= p.year %></span></a><% end %>
+    <% end %>
+  </nav>
+  <p class="menu-line">Spatial, sound and light. Melbourne / Tokyo</p>
+</div>

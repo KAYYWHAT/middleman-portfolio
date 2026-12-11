@@ -1,4 +1,5 @@
 <aside class="side">
+  <button type="button" class="side-toggle side-hide" aria-label="Hide index">&larr; Hide</button>
   <a href="/" class="side-name">Cadeyrn Rattur</a>
   <p class="side-line">Spatial, Sound and Light.<br>Melbourne / Tokyo</p>
   <%# live conditions in both cities, filled in by gallery.js (hidden if it can't load) %>
@@ -9,7 +10,7 @@
     <% items = projects_in_order.select { |p| p.group == key } %>
     <% next if items.empty? %>
     <nav class="side-group" aria-label="<%= label %>">
-      <h2 class="side-head"><a href="/#<%= key %>"><%= label %></a></h2>
+      <h2 class="side-head"><a href="/work/#<%= key %>"><%= label %></a></h2>
       <ul>
         <% items.each do |p| %>
           <li class="<%= 'is-current' if current == p.slug %>">

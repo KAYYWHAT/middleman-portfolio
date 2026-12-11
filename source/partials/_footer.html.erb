@@ -1,0 +1,18 @@
+<footer class="site-foot<%= " #{extra}" if defined?(extra) && extra %>">
+  <div class="foot-col">
+    <span class="foot-label">Email</span>
+    <button class="copy-email" data-email="allfordcadeyrn@gmail.com">allfordcadeyrn@gmail.com</button>
+  </div>
+  <div class="foot-col">
+    <span class="foot-label">Elsewhere</span>
+    <span class="foot-links">
+      <a href="https://www.instagram.com/kayywhat/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/cadeyrnrattur" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://docs.google.com/document/d/1d0SwgwT8lKb9kPgaf7JVo8geTBm0Xx7MpPJgKOh7c8o/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+    </span>
+  </div>
+  <div class="foot-col foot-end">
+    <span class="foot-label foot-clock" aria-label="Local time in Melbourne and Tokyo"></span>
+    <span>&copy; <%= Time.now.year %> Cadeyrn Rattur &middot; Melbourne / Tokyo</span>
+  </div>
+</footer>

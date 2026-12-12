@@ -99,4 +99,4 @@ end
 data.projects.each { |p| ignore "/work/#{p.slug}/index.html" if p.not_live }
 
 # The live address, used for link previews (change if the domain changes)
-config[:site_url] = 'https://cadeyrnrattur.com'
+config[:site_url] = 'https://cadeyrnrattur.me'  # change to .com once that domain is live

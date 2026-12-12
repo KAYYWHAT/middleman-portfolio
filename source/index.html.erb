@@ -13,8 +13,18 @@ layout: home
 <div class="home-bg" aria-hidden="true">
   <% slides.each_with_index do |p, i| %>
     <div class="home-slide<%= ' is-on' if i.zero? %><%= ' is-contain' if p.home_fit == 'contain' %>" data-slug="<%= p.slug %>"<% if p.home_ink == 'dark' %> data-ink="dark"<% end %><% if p.home_bg %> style="background:<%= p.home_bg %>"<% end %>>
-      <%= image_tag(p.home_image || p.cover, alt: '', loading: i < 2 ? 'eager' : 'lazy') %>
-      <% if p.hover_video %><video data-src="/images/<%= p.hover_video %>" muted loop playsinline></video><% end %>
+      <%
+        # slides with a clip start on the clip's first frame, so the switch to video is seamless
+        vdir = p.hover_video && p.hover_video.sub(%r{[^/]+$}, '')
+        first_frame = vdir && File.exist?("source/images/#{vdir}hover-first.jpg") ? "#{vdir}hover-first.jpg" : nil
+        mobile_clip = vdir && File.exist?("source/images/#{vdir}hover-m.mp4") ? "/images/#{vdir}hover-m.mp4" : nil
+        still = first_frame || p.home_image || p.cover
+      %>
+      <picture>
+        <% if p.home_image_m %><source media="(max-width: 700px)" srcset="<%= image_path(p.home_image_m) %>"><% end %>
+        <%= image_tag(still, alt: '', loading: i < 2 ? 'eager' : 'lazy') %>
+      </picture>
+      <% if p.hover_video %><video data-src="/images/<%= p.hover_video %>"<% if mobile_clip %> data-src-m="<%= mobile_clip %>"<% end %> muted loop playsinline<% if i.zero? %> autoplay preload="auto"<% end %>></video><% if i.zero? %><script>(function(v){v.src=(matchMedia('(max-width: 700px)').matches&&v.dataset.srcM)||v.dataset.src;v.addEventListener('playing',function(){v.classList.add('is-playing')});var p=v.play();if(p&&p.catch)p.catch(function(){});})(document.currentScript.previousElementSibling);</script><% end %><% end %>
       <% if p.home_youtube %><div class="home-yt" data-yt="<%= p.home_youtube %>"></div><% end %>
     </div>
   <% end %>

@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const v = s.querySelector('video');
       if (v) {
         if (on) {
-          if (!v.src) v.src = v.dataset.src;
+          if (!v.src) v.src = (window.matchMedia('(max-width: 700px)').matches && v.dataset.srcM) || v.dataset.src;
           v.play().then(() => v.classList.add('is-playing')).catch(() => {});
         } else {
           v.classList.remove('is-playing');

@@ -1170,3 +1170,8 @@ body.ink-dark .site-foot.home-foot { border-top-color: rgba(0,0,0,0.15); }
 @media (max-width: 760px) {
   .work-section.work-section-side { display: block; }
 }
+
+/* phones: contained slides (logos, mockups) fill the space above the list */
+@media (max-width: 700px) {
+  .home-slide.is-contain img { padding: 64px 14px 40vh; object-position: center center; }
+}

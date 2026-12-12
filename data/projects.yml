@@ -9,7 +9,7 @@
 # video:  YouTube id, replaces the top image
 # cols:   images per row (1-4), wide_first: false stops the first image going full width
 # sections: extra titled blocks of images, see zines-print for an example
-# home_image / home_fit: contain / home_bg / home_ink: dark / home_youtube:
+# home_image / home_image_m (phone version) / home_fit: contain / home_bg / home_ink: dark / home_youtube:
 #         how it shows as the big background on the home page
 # not_live: true hides the project everywhere for now (delete the line to bring it back)
 # draft:  true shows a grey "image to come" tile until real images go in
@@ -330,7 +330,7 @@
   spec: Live audio reactive GLSL visuals in TouchDesigner, a quadraphonic composition from arcade field recordings, three projectors in a V
   live: underpass
   place: SIAL Sound Studio, RMIT (Designing for the Senses, ARCH3346). Proposal for Campbell Arcade, Melbourne
-  cover: work/urban-pulse/cover.jpg
+  cover: work/urban-pulse/studio.jpg
   hover_video: work/urban-pulse/hover.mp4
   home_image: work/urban-pulse/home.jpg
   hero_video: work/urban-pulse/demo.mp4
@@ -413,6 +413,7 @@
   place: Le Wagon Tokyo, final project
   cover: projects/tile-plans-tonight-grid.jpg
   home_image: projects/Plans-Tonight-Show-1-web.jpg
+  home_image_m: projects/home-m-plans-tonight.jpg
   home_fit: contain
   home_bg: "#fff"
   home_ink: dark
@@ -595,6 +596,7 @@
   spec: Zines, posters and flyers
   cover: projects/tile-zines-2.jpg
   home_image: projects/home-zines-books.jpg
+  home_image_m: projects/home-m-zines.jpg
   home_fit: contain
   home_bg: "#e9e9e9"
   home_ink: dark
